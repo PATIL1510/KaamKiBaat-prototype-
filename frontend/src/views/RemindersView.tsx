@@ -10,7 +10,9 @@ export const RemindersView: React.FC = () => {
   const { showToast } = useToast();
 
   const [title, setTitle] = useState('');
-  const [dueDate, setDueDate] = useState(() => new Date().toLocaleDateString('en-CA'));
+  const [dueDate, setDueDate] = useState(() =>
+    new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+  );
   const [dueTimeText, setDueTimeText] = useState('09:00 AM');
   const [priority, setPriority] = useState<'low' | 'medium' | 'high'>('medium');
 
@@ -128,6 +130,7 @@ export const RemindersView: React.FC = () => {
                   </p>
                   <p className="text-xs text-text-secondary mt-0.5">
                     {new Date(rem.dueDate).toLocaleDateString('en-IN', {
+                      timeZone: 'Asia/Kolkata',
                       day: 'numeric',
                       month: 'short',
                       year: 'numeric',

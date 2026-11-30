@@ -41,6 +41,7 @@ export const RecentActivityWidget: React.FC<RecentActivityWidgetProps> = ({ tran
                 </div>
                 <p className="text-xs text-text-muted mt-0.5">
                   {new Date(tx.createdAt).toLocaleTimeString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
                     hour: '2-digit',
                     minute: '2-digit',
                   })}

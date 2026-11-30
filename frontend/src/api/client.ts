@@ -9,6 +9,15 @@ import {
 
 const API_BASE = '/api';
 
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: {
@@ -20,7 +29,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+    throw new ApiError(data.error || `Request failed (${res.status})`, res.status);
   }
   return data as T;
 }
@@ -124,6 +133,12 @@ export const api = {
   // Settings
   resetDemoData: () =>
     request<{ success: boolean; message: string }>('/settings/reset-demo', {
+      method: 'POST',
+    }),
+
+  // Voice Live API
+  getVoiceToken: () =>
+    request<{ token: string; model: string; expiresAt: string }>('/voice/token', {
       method: 'POST',
     }),
 };

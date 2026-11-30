@@ -3,10 +3,12 @@ const Customer = require('../models/Customer');
 const Transaction = require('../models/Transaction');
 const Reminder = require('../models/Reminder');
 
+function getIstDateString(date = new Date()) {
+  return date.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+}
+
 function startOfToday() {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
+  return new Date(`${getIstDateString()}T00:00:00.000+05:30`);
 }
 
 async function getDashboardMetrics() {
@@ -78,6 +80,7 @@ async function getDailySummary() {
   const lowNames = lowStockItems.map((p) => p.name).join(', ');
 
   const dateLabel = new Date().toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
     day: 'numeric',
     month: 'short',
     year: 'numeric',

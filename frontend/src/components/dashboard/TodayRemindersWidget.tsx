@@ -50,6 +50,7 @@ export const TodayRemindersWidget: React.FC<TodayRemindersWidgetProps> = ({ remi
                 <p className="text-sm font-medium text-text-primary">{rem.title}</p>
                 <p className="text-xs text-text-secondary mt-0.5">
                   {new Date(rem.dueDate).toLocaleDateString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
                     day: 'numeric',
                     month: 'short',
                   })}{' '}

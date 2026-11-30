@@ -10,11 +10,13 @@ const customerRoutes = require('./routes/customerRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 const reminderRoutes = require('./routes/reminderRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
+const voiceRoutes = require('./routes/voiceRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
 
-app.use(cors());
+app.use(cors({ origin: FRONTEND_ORIGIN }));
 app.use(express.json());
 app.use(morgan('dev'));
 
@@ -28,6 +30,7 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/reminders', reminderRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/voice', voiceRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err);

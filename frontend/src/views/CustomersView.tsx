@@ -212,7 +212,7 @@ export const CustomersView: React.FC = () => {
                     <div>
                       <p className="text-sm font-medium text-text-primary">{tx.description}</p>
                       <p className="text-xs text-text-muted">
-                        {new Date(tx.createdAt).toLocaleString('en-IN')}
+                        {new Date(tx.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                       </p>
                     </div>
                     <span

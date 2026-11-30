@@ -154,7 +154,7 @@ export const SalesView: React.FC = () => {
                   {tx.description}
                 </p>
                 <p className="text-xs text-text-secondary">
-                  {new Date(tx.createdAt).toLocaleString('en-IN')}
+                  {new Date(tx.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                   {tx.status === 'undone' ? ' • UNDONE' : ''}
                 </p>
               </div>

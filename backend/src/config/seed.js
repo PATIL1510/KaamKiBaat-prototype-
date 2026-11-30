@@ -218,12 +218,13 @@ async function seedDatabase() {
     },
   ]);
 
-  const todayEvening = new Date(now);
-  todayEvening.setHours(18, 0, 0, 0);
-
-  const tomorrowMorning = new Date(now);
-  tomorrowMorning.setDate(tomorrowMorning.getDate() + 1);
-  tomorrowMorning.setHours(8, 0, 0, 0);
+  const todayIst = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const todayEvening = new Date(`${todayIst}T18:00:00.000+05:30`);
+  const tomorrowIst = new Date(todayEvening.getTime() + 24 * 60 * 60 * 1000).toLocaleDateString(
+    'en-CA',
+    { timeZone: 'Asia/Kolkata' }
+  );
+  const tomorrowMorning = new Date(`${tomorrowIst}T09:00:00.000+05:30`);
 
   await Reminder.insertMany([
     {

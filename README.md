@@ -1,167 +1,145 @@
 # KaamKiBaat (काम की बात)
-### Voice-First AI Business Companion for India's Small Businesses
-> **"Your Business. Your Voice. | Manage your business by simply speaking."**
+### Small Business Companion with Gemini Live Voice Assistant
 
 [![Node.js](https://img.shields.io/badge/Node.js-v20+-green.svg)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-v18-blue.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-v5-blue.svg)](https://www.typescriptlang.org/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Live%20Mongoose-brightgreen.svg)](https://www.mongodb.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-brightgreen.svg)](https://www.mongodb.com/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.4-38B2AC.svg)](https://tailwindcss.com/)
 
 ---
 
-## 1. Project Overview & Vision
+## 1. Overview
 
-**KaamKiBaat** is an end-to-end, production-ready, voice-first web application designed specifically for India's kirana store owners, street vendors, local retailers, and home entrepreneurs. 
+**KaamKiBaat** is a full-stack web application built for Indian kirana stores and small retailers. It combines a complete manual dashboard with a **talk-active Gemini Live API voice assistant** (`gemini-3.8-live` via `@google/genai`) supporting Hindi, Hinglish, Marathi, and English.
 
-Instead of forcing busy shopkeepers to navigate complicated ERP screens or write in manual bahi-khatas while attending to customers, **KaamKiBaat allows them to simply speak naturally in Hindi, Marathi, Hinglish, or English**.
-
-### Core Voice Interaction Flow
-$$\text{User Speaks} \longrightarrow \text{Multilingual NLP} \longrightarrow \text{Compound Intent Extraction} \longrightarrow \text{Atomic Business Update} \longrightarrow \text{Voice \& Visual Confirmation}$$
-
----
-
-## 2. Key Capabilities & Features
-
-### 🎙️ 1. Advanced Multilingual & Compound Voice NLP
-- **Multi-Action Compound Sentences**: Can parse complex sentences with multiple clauses joined by *aur*, *and*, *aani*, or commas.
-  - *Example:* `"10 kilo sugar aayi, 2 kilo bik gayi aur Ramesh ne 500 rupaye udhaar liye."`
-  - Instantly executes:
-    1. **ADD_INVENTORY**: 10 kg Sugar (Stock increases from 25 to 35 kg)
-    2. **RECORD_SALE**: 2 kg Sugar sold (Stock updates to 33 kg, ₹88 sale logged)
-    3. **RECORD_CREDIT**: ₹500 credit added to Ramesh Patil (Balance updates to ₹1,700)
-- **Code-Switching Support**: Seamlessly understands Hinglish, Hindi, Marathi, and Indian English.
-- **Context Inheritance**: In compound sentences (e.g. *"10 kilo sugar aayi, 2 kilo bik gayi"*), subsequent clauses inherit the product context automatically.
-
-### 📦 2. Real-time Inventory Management
-- Live product catalog with automated stock status tracking (**Healthy**, **Low Stock**, **Critical/Out of Stock**).
-- Minimum stock threshold alerts (e.g., Amul Milk and Sliced Bread alert triggers).
-- Quick stock adjustments (+ Stock Delivery, - Reduction, Damaged goods logging).
-
-### 🛒 3. Sales & Billing
-- Fast sales recording via voice (*"5 packet Maggi bik gaye"*) or manual line-item entry.
-- Automatic inventory decrement with stock validation (prevents selling more than available stock).
-- Revenue tracking with clear separation between sales volume and true profit.
-
-### 💳 4. Udhaar / Customer Credit (Khata)
-- Digital ledger for customer credit balances and payments.
-- Automatic detection of highest outstanding balances (*"Kiska udhaar sabse zyada hai?"*).
-- Advance payment tracking if customer pays more than outstanding due.
-
-### 👥 5. Customer Directory
-- Customer profiles, phone numbers, credit limits, and individual transaction history.
-- Smart disambiguation when multiple customers have similar names.
-
-### ⏰ 6. Natural Language Reminders
-- Speak tasks naturally: *"Kal subah milk order karna yaad dilana"* or *"Shaam 6 baje supplier ko payment karna"*.
-- Intelligent extraction of target dates, times, and priority levels.
-
-### 📊 7. Daily Business Summary ("Aaj Ka Hisaab")
-- Spoken and visual business hisaab: *"Aaj ka hisaab batao"*.
-- Generates today's total sales, number of transactions, credit given, cash collected, and low stock watchlist.
-- One-click WhatsApp sharing for daily ledger reports.
-
-### ↩️ 8. Voice Undo & Correction Engine
-- Reversible transaction history: *"Undo last action"* or *"Pichla action wapas lo"*.
-- Never deletes audit trail silently; cleanly transitions transaction state to `undone` while adjusting balances back.
+### Key Features
+- **Business Dashboard**: Real-time today's sales, estimated profit, transaction count, total pending *udhaar*, low-stock alerts, recent activity, and pending reminders.
+- **Inventory Management**: Searchable catalog (including Hindi/Marathi aliases), category & stock-status filters, product creation, and quick stock adjustments (`+5`, `-1`, `Damaged`, `Mark Ordered`).
+- **Sales & Billing**: Multi-line manual billing with atomic stock validation across all items and sales history tracking.
+- **Udhaar / Customer Credit (Khata)**: Customer credit balances, credit additions, payment recording with automatic advance-balance tracking, and highest-due highlighting.
+- **Customer Directory**: Customer search, creation, credit limits, and per-customer transaction history modal.
+- **Reminders**: Create, complete/reopen, and delete store reminders with priority levels.
+- **Daily Reports ("Aaj Ka Hisaab")**: Daily sales, profit, credit given, cash collected, low-stock watchlist, clipboard copy, and WhatsApp sharing.
+- **Talk-Active Gemini Live Voice Assistant**:
+  - Floating microphone button available on every page (starts off until tapped) with live input/output audio transcription and **Stop** button.
+  - Real-time bidirectional audio using `AudioWorklet` (16 kHz, 16-bit mono little-endian PCM) and 24 kHz 16-bit PCM playback with immediate queue clearing on user interruption.
+  - Session management via `sessionResumption` (`sessionResumptionUpdate` + `goAway` reconnect) and `contextWindowCompression` (`slidingWindow`).
+  - Short-lived, single-use ephemeral tokens minted on the backend (`POST /api/voice/token`, `v1alpha`, locked to `models/gemini-3.8-live`, IP rate-limited, CORS-restricted to the frontend origin).
+  - **Safety & Confirmation Gate**: All write tools are declared with `Behavior.BLOCKING`, pre-validated against live store data, and require explicit user confirmation (tap **Confirm** or say *"yes / haan"* in a new utterance after the confirmation card appears; 60-second expiry; duplicate `callId` guard; cancellation handling).
 
 ---
 
-## 3. Technology Stack & Architecture
+## 2. Technology Stack & Structure
 
 | Layer | Technologies Used |
 |---|---|
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Lucide React, React Router 7 |
-| **Backend** | Node.js, Express.js, REST APIs, Morgan Logging, CORS |
-| **Database** | MongoDB with Mongoose ODM (Tested on live local MongoDB service) |
-| **Speech & Audio** | Web Speech API (`SpeechRecognition` & `SpeechSynthesis`), Audio Level Visualizer |
-| **NLP Engine** | Modular multilingual rule/tokenization engine + Context Memory + Compound Sentence Splitter |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, React Router 7, Lucide React, `@google/genai`, `AudioWorklet` |
+| **Backend** | Node.js (CommonJS), Express 4, Mongoose 8, CORS, Morgan, dotenv, `@google/genai` |
+| **Database** | MongoDB (`mongodb://127.0.0.1:27017/kaamkibaat`) |
+
+```text
+KaamKiBaat-main/
+├── backend/
+│   ├── .env.example
+│   ├── src/
+│   │   ├── config/         # db.js, seed.js
+│   │   ├── models/         # Product, Customer, Transaction, Reminder
+│   │   ├── routes/         # dashboard, products, customers, transactions, reminders, settings, voice
+│   │   ├── services/       # businessService.js
+│   │   └── server.js
+│   └── test/               # voiceRoutes.test.js
+├── frontend/
+│   ├── public/             # logo.svg, pcm-capture-worklet.js
+│   ├── scripts/            # run-voice-tests.mjs
+│   └── src/
+│       ├── api/            # client.ts
+│       ├── components/     # layout/, dashboard/, voice/VoiceAssistantWidget.tsx
+│       ├── context/        # BusinessContext, ToastContext, VoiceContext
+│       ├── lib/            # audioUtils.ts, voiceTools.ts, confirmationState.ts, __tests__/
+│       ├── types/
+│       └── views/          # Dashboard, Inventory, Sales, Udhaar, Customers, Reminders, Reports, Settings
+└── package.json
+```
 
 ---
 
-## 4. Design System & Branding
-
-- **Brand Name**: KaamKiBaat (काम की बात)
-- **Tagline**: *"Your Business. Your Voice."*
-- **Color Palette**:
-  - **Primary**: Deep Indigo Blue (`#2847D9`)
-  - **Primary Dark**: `#1835B5`
-  - **Accent**: Warm Amber/Orange (`#F59E0B`)
-  - **Success / Revenue**: Emerald Green (`#16A34A`)
-  - **Error / Alerts**: Crimson Red (`#DC2626`)
-  - **Background**: Warm Off-White (`#F8F9FC`)
-  - **Surface**: Pure White (`#FFFFFF`)
-
----
-
-## 5. Quick Start & Setup Instructions
+## 3. Setup & Running Locally
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm (v9 or higher)
-- MongoDB running locally on `mongodb://127.0.0.1:27017` (or MongoDB Atlas)
+- Node.js v20+ and npm
+- MongoDB running on `mongodb://127.0.0.1:27017`
+- A Gemini API key for voice features (`GEMINI_API_KEY`)
 
-### 1. Clone & Enter Directory
-```bash
-cd d:\KaamKiBaat
+### Configuration
+Copy `backend/.env.example` to `backend/.env` (git-ignored) and set:
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/kaamkibaat
+NODE_ENV=development
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 2. Backend Setup
+### Install, Seed & Run
 ```bash
-cd backend
-npm install
-# Seed the initial realistic Kirana store data (Maggi, Sugar, Rice, Milk, Ramesh, etc.)
-node src/config/seed.js
-# Start the backend API server
-npm run dev
-```
-*Backend runs on `http://localhost:5000` (API base: `http://localhost:5000/api`).*
+# Install dependencies
+cd backend && npm install
+cd ../frontend && npm install
 
-### 3. Frontend Setup
-In a separate terminal:
-```bash
-cd frontend
-npm install
-npm run dev
+# Seed demo data (from project root)
+npm run seed
+
+# Start backend (:5000) and frontend (:5173)
+npm run dev:backend
+npm run dev:frontend
 ```
-*Frontend runs on `http://localhost:5173`.*
+*(On Windows PowerShell where `npm.ps1` execution is restricted, use `npm.cmd`.)*
 
 ---
 
-## 6. Official Hackathon Demonstration Script
+## 4. Voice Assistant Tools
 
-The application is pre-loaded with realistic demo data and includes 10 clickable **"Try saying..."** demo chips so judges can test voice workflows with one click or real microphone input.
+### Read Tools (execute immediately)
+- `get_current_time` (exact Indian Standard Time, `Asia/Kolkata`, `UTC+05:30`)
+- `get_dashboard_metrics`, `get_daily_summary`
+- `search_products`, `list_low_stock`
+- `search_customers`, `get_customer_history`
+- `list_reminders`
+- `open_page` (navigates between `dashboard`, `inventory`, `sales`, `udhaar`, `customers`, `reminders`, `reports`, `settings`)
 
-| Step | User Action / Speech Command | What Happens Under the Hood |
-|---|---|---|
-| **1** | Open Dashboard | Displays Today's Sales, Transactions count, Pending Udhaar (₹2,350), Low-stock alerts (Milk, Bread), and Recent Activity. |
-| **2** | Speak or Click: `"10 kilo sugar aayi, 2 kilo bik gayi aur Ramesh ne 500 rupaye udhaar liye."` | **Compound sentence with 3 actions.** The NLP parser breaks this down, adds 10 kg sugar, sells 2 kg sugar, and debits ₹500 to Ramesh. |
-| **3** | Visual & Audio Response | AI confirms: *"Done! 10 kg Sugar stock mein add ki, 2 kg sale record ki, Ramesh Patil ka ₹500 udhaar update kiya."* Confetti fires and all dashboard metrics update live. |
-| **4** | Speak or Click: `"Aaj ka hisaab batao."` | Generates dynamic daily business report with total sales, transactions, credit issued, payments received, and low stock items. |
-| **5** | Speak or Click: `"Kaunse products ka stock kam hai?"` | Returns products below minimum stock: *"Amul Taaza Milk, Sliced Bread ka stock low hai. Total 2 items restock karne honge."* |
-| **6** | Speak or Click: `"Kal subah milk order karna yaad dilana."` | Creates a scheduled reminder for Tomorrow at 08:00 AM. |
-| **7** | Speak or Click: `"Undo last action."` | Reverses the last transaction safely, restoring previous stock or customer credit balance. |
+### Write Tools (`Behavior.BLOCKING`, require Confirmation Card approval)
+- **Reminders**: `create_reminder`, `complete_reminder`, `delete_reminder`
+- **Inventory**: `add_product`, `adjust_stock` (`add`, `reduce`, `damage`, `mark_ordered`)
+- **Sales**: `record_sale` (checks aggregated stock across all items)
+- **Customers & Khata**: `add_customer`, `add_udhaar`, `record_payment`
 
----
-
-## 7. REST API Endpoints
-
-- `GET /api/dashboard/metrics` - Real-time metrics, low-stock items, recent activity, pending reminders
-- `GET /api/dashboard/daily-summary` - Comprehensive hisaab report & spoken text
-- `POST /api/voice/process` - Natural language speech transcript processor (single & compound actions)
-- `POST /api/voice/undo` - Voice-triggered undo operation
-- `POST /api/voice/confirm` - Disambiguation resolution (e.g., selecting between 2 customers)
-- `GET /api/products` - Product inventory list with search, category & stock filters
-- `POST /api/products/:id/adjust` - Add/reduce stock or mark as ordered
-- `GET /api/customers` - Customer directory with outstanding credit balances
-- `POST /api/customers/:id/credit` - Add credit/udhaar
-- `POST /api/customers/:id/payment` - Record payment received
-- `GET /api/transactions` - Complete audit trail of business transactions
-- `GET /api/reminders` - Business reminders & task manager
-- `POST /api/settings/reset-demo` - Instantly restores clean demo dataset
+*Note: Demo reset, product deletion, and customer deletion are intentionally excluded from voice tools.*
 
 ---
 
-## 8. License
+## 5. REST API Endpoints
 
-Designed and built for India's retail backbone. Open source for hackathon demonstration.
+- `GET /api/health` — Backend health status
+- `GET /api/dashboard/metrics` — Dashboard KPIs, low-stock items, recent activity, pending reminders
+- `GET /api/dashboard/daily-summary` — Daily hisaab summary & WhatsApp text
+- `POST /api/voice/token` — Mints single-use `v1alpha` ephemeral token locked to `models/gemini-3.8-live`
+- `GET /api/products`, `POST /api/products`, `PATCH /api/products/:id`, `DELETE /api/products/:id`, `POST /api/products/:id/adjust`
+- `GET /api/customers`, `POST /api/customers`, `PATCH /api/customers/:id`, `DELETE /api/customers/:id`, `GET /api/customers/:id/transactions`, `POST /api/customers/:id/credit`, `POST /api/customers/:id/payment`
+- `GET /api/transactions`, `POST /api/transactions/sale`
+- `GET /api/reminders`, `POST /api/reminders`, `PATCH /api/reminders/:id`, `DELETE /api/reminders/:id`
+- `POST /api/settings/reset-demo` — Restores the seeded demo dataset
+
+---
+
+## 6. Build & Tests
+
+```bash
+# Production build (TypeScript check + Vite bundle)
+npm run build
+
+# Frontend tool validation & confirmation unit tests
+cd frontend && npm test
+
+# Backend token route & security tests
+cd backend && npm test
+```
