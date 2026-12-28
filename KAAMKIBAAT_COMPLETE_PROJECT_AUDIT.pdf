@@ -1,0 +1,1098 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [ 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R ] /Count 16 >>
+endobj
+6 0 obj
+<< /Length 6692 >>
+stream
+BT /F2 14 Tf 1 0 0 1 42.00 795.00 Tm (KAAMKIBAAT -- COMPLETE PROJECT AUDIT & TECHNICAL REPORT) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 763.00 Tm (Audit Date: 2026-12-18 \(Workspace inspected at Git commit 75758e7\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 750.50 Tm (Workspace Root: KaamKiBaat-main) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 738.00 Tm (Audit Scope: Full static code inspection across frontend, backend, database models, Gemini Live) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 725.50 Tm (API integration, voice pipeline, business logic, security posture, dependencies, non-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 713.00 Tm (destructive build/unit-test verification, and hackathon readiness assessment.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 700.50 Tm (Audit Constraint Compliance: Zero existing source files modified, deleted, or overwritten; zero) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 688.00 Tm (paid Gemini API calls executed; zero database mutations performed; zero secrets or private) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 675.50 Tm (environment variable values disclosed.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 655.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 631.00 Tm (1. Executive Summary) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 605.00 Tm (KaamKiBaat \("Kaam Ki Baat \(Devanagari\)"\) is a working-prototype, full-stack web application) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 592.50 Tm (built on React 18 + TypeScript + Tailwind CSS \(Vite\) and Node.js + Express 4 + MongoDB) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 580.00 Tm (\(Mongoose 8\) for Indian small retailers \(kirana stores\). It pairs a manual 8-page business) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 567.50 Tm (dashboard \(Dashboard, Inventory, Sales & Billing, Udhaar Khata, Customers, Reminders, Daily) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 555.00 Tm (Reports, Settings\) with a Gemini Live API voice assistant \(models/gemini-3.8-live via) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 542.50 Tm (@google/genai v3.6.1\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 522.00 Tm (The codebase is substantially built and cleanly structured: TypeScript compilation \(tsc) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 509.50 Tm (--noEmit\), Vite production bundling \(vite build\), Node syntax checks across all 15 backend JS) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 497.00 Tm (files, backend unit tests \(2/2 mocked/static\), and frontend voice tool/confirmation unit tests) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 484.50 Tm (\(8/8 mocked\) all pass in this audit. However, end-to-end live runtime verification against a) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 472.00 Tm (running MongoDB instance, live Chrome DevTools browser microphone interaction, and live Gemini) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 459.50 Tm (Live API sessions was NOT executed in this audit \(MongoDB was not listening on port 27017) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 447.00 Tm (during inspection, and paid external API calls were prohibited by audit rule 10\). Additionally,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 434.50 Tm (there is no user authentication/authorization, several backend endpoints \(PATCH/DELETE for) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 422.00 Tm (products and customers\) have no frontend UI, multi-item sales lack MongoDB ACID transaction) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 409.50 Tm (rollback, credit limits are stored but not enforced, regex search inputs are unescaped, and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 397.00 Tm (live Netlify deployment artifacts \(netlify.toml, _redirects\) are absent.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 376.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 352.50 Tm (2. Project Overview) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 326.50 Tm (The inspected implementation matches the intended small-business companion concept at a single-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 314.00 Tm (store prototype level:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 293.50 Tm (* [Inventory & stock management] | Actual Codebase Status: Implemented \(UI + REST API + Voice\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 282.00 Tm (  Primary Code Evidence: frontend/src/views/InventoryView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 270.50 Tm (  backend/src/routes/productRoutes.js, backend/src/services/businessService.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 259.00 Tm (* [Sales recording] | Actual Codebase Status: Implemented \(Cash/general multi-line sales; no) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 247.50 Tm (  customer-linked credit sale on Sales page\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 236.00 Tm (  frontend/src/views/SalesView.tsx, backend/src/routes/transactionRoutes.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 224.50 Tm (* [Customer management] | Actual Codebase Status: Implemented \(Create/search/view history in UI;) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 213.00 Tm (  edit/delete in backend only\) | Primary Code Evidence: frontend/src/views/CustomersView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 201.50 Tm (  backend/src/routes/customerRoutes.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 190.00 Tm (* [Udhaar / credit tracking] | Actual Codebase Status: Implemented \(Separate credit balance +) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 178.50 Tm (  automatic advance balance absorption\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 167.00 Tm (  frontend/src/views/UdhaarView.tsx, backend/src/services/businessService.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 155.50 Tm (* [Payment records] | Actual Codebase Status: Implemented \(Customer payment recording reduces) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 144.00 Tm (  credit and stores excess as advance\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 132.50 Tm (  frontend/src/views/UdhaarView.tsx, backend/src/routes/customerRoutes.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 121.00 Tm (* [Reminders] | Actual Codebase Status: Partially Implemented \(CRUD + IST date parsing) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 109.50 Tm (  implemented; active scheduled notifications/alarms missing\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 98.00 Tm (  frontend/src/views/RemindersView.tsx, backend/src/routes/reminderRoutes.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 86.50 Tm (* [Low-stock alerts] | Actual Codebase Status: Implemented \(Passive badges/lists on Dashboard,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 75.00 Tm (  Inventory, Reports; stock <= minStock\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 63.50 Tm (  frontend/src/components/dashboard/LowStockWidget.tsx, backend/src/models/Product.js) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 1 of 16) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 6742 >>
+stream
+BT /F2 8.5 Tf 1 0 0 1 42.00 795.00 Tm (* [Business summaries & reports] | Actual Codebase Status: Implemented \("Aaj Ka Hisaab" today-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  only IST metrics + WhatsApp share link + clipboard copy\) | Primary Code Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  frontend/src/views/ReportsView.tsx, backend/src/services/businessService.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 760.50 Tm (* [Voice-based commands & NLI] | Actual Codebase Status: Implemented, not live-verified in this) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 749.00 Tm (  audit \(Gemini Live bidirectional PCM audio + 18 function declarations + UI confirmation gate\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 737.50 Tm (  | Primary Code Evidence: backend/src/routes/voiceRoutes.js,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 726.00 Tm (  frontend/src/context/VoiceContext.tsx, frontend/src/lib/voiceTools.ts) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 701.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 677.50 Tm (3. Actual Technology Stack) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 651.50 Tm (Verified directly from package.json, backend/package.json, frontend/package.json, and installed) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 639.00 Tm (node_modules/*/package.json on Node.js v26.14.0 / npm 11.21.3:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 618.50 Tm (* [Frontend UI] | Technology: React + React DOM | Installed Version: 18.3.1 | Evidence File:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 607.00 Tm (  frontend/package.json) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 595.50 Tm (* [Language] | Technology: TypeScript | Installed Version: 5.9.3 \(declared ^5.6.3\) | Evidence) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 584.00 Tm (  File: frontend/tsconfig.json, frontend/package.json) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 572.50 Tm (* [Bundler / Dev Server] | Technology: Vite + @vitejs/plugin-react | Installed Version: 7.3.8 /) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 561.00 Tm (  4.7.0 | Evidence File: frontend/vite.config.ts) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 549.50 Tm (* [Routing] | Technology: React Router DOM | Installed Version: 7.18.7 \(declared ^7.1.1\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 538.00 Tm (  Evidence File: frontend/src/App.tsx) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 526.50 Tm (* [Styling] | Technology: Tailwind CSS + PostCSS + Autoprefixer | Installed Version: 3.4.19 /) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 515.00 Tm (  8.5.34 / 10.7.1 | Evidence File: frontend/tailwind.config.js, frontend/postcss.config.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 503.50 Tm (* [Icons] | Technology: lucide-react | Installed Version: 0.468.0 | Evidence File:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 492.00 Tm (  frontend/package.json) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 480.50 Tm (* [Voice / AI SDK \(Client & Server\)] | Technology: @google/genai | Installed Version: 3.6.1 |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 469.00 Tm (  Evidence File: frontend/src/context/VoiceContext.tsx, backend/src/routes/voiceRoutes.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 457.50 Tm (* [Audio Capture / Playback] | Technology: Web Audio API \(AudioWorkletNode, AudioContext,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 446.00 Tm (  MediaStream\) | Installed Version: Browser Native | Evidence File: frontend/public/pcm-capture-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 434.50 Tm (  worklet.js, frontend/src/lib/audioUtils.ts) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 423.00 Tm (* [Backend Runtime / Framework] | Technology: Node.js \(CommonJS\) + Express | Installed Version:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 411.50 Tm (  Express 4.22.3 \(declared ^4.21.2\) | Evidence File: backend/src/server.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 400.00 Tm (* [Database & ODM] | Technology: MongoDB + Mongoose | Installed Version: Mongoose 8.24.11) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 388.50 Tm (  \(declared ^8.9.2\) | Evidence File: backend/src/config/db.js, backend/src/models/*.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 377.00 Tm (* [Middleware & Config] | Technology: cors, morgan, dotenv | Installed Version: 2.8.6 / 1.12.1 /) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 365.50 Tm (  16.6.1 | Evidence File: backend/src/server.js) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 354.00 Tm (* [Testing] | Technology: Node native test runner \(node --test\), esbuild \(bundled via Vite dep\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 342.50 Tm (  | Installed Version: Node v26.14.0 | Evidence File: backend/test/voiceRoutes.test.js,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 331.00 Tm (  frontend/scripts/run-voice-tests.mjs) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 306.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 282.50 Tm (4. Complete Frontend Analysis) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 252.50 Tm (4.1 Architecture, Entry Points, and Design System) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 239.00 Tm (- Entry Point: frontend/index.html mounts /src/main.tsx \(React.StrictMode\), which renders) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 226.50 Tm (   App \(frontend/src/App.tsx\). Inter and Noto Sans Devanagari Google Fonts are loaded in) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 214.00 Tm (   frontend/index.html:10 and frontend/src/index.css:7.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 201.50 Tm (- Routing \(frontend/src/App.tsx:18-38\): Uses BrowserRouter with 8 client-side routes and a) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 189.00 Tm (   wildcard fallback \(* -> <Navigate to="/" replace />\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 176.50 Tm (  - / \(DashboardView\), /inventory \(InventoryView\), /sales \(SalesView\), /udhaar \(UdhaarView\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 164.00 Tm (/customers \(CustomersView\), /reminders \(RemindersView\), /reports \(ReportsView\), /settings) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 151.50 Tm (\(SettingsView\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 139.00 Tm (- State Management: React Context API only \(no Redux/Zustand/React Query\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 126.50 Tm (  - ToastProvider \(frontend/src/context/ToastContext.tsx\): Ephemeral toast stack auto-dismissed) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 114.00 Tm (after 4,000 ms.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 101.50 Tm (  - BusinessProvider \(frontend/src/context/BusinessContext.tsx\): Holds metrics, products,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 89.00 Tm (customers, transactions, reminders, loading, error; runs Promise.all via refreshAll\(\) on mount) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 76.50 Tm (\(limit: 50 transactions\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 64.00 Tm (  - VoiceProvider \(frontend/src/context/VoiceContext.tsx\): Holds WebSocket Gemini Live Session,) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 2 of 16) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 7955 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (AudioContext, AudioWorkletNode, PcmPlaybackQueue, live transcripts, and 60s write-confirmation) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (card state.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (- API Client \(frontend/src/api/client.ts:10\): Hardcodes const API_BASE = '/api' and wraps) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (   fetch in request<T> with custom ApiError\(message, status\). Dev requests rely on) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 745.00 Tm (   frontend/vite.config.ts:8-11 proxying /api to http://localhost:5000.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 732.50 Tm (- UI Design System & Responsiveness: Custom Tailwind theme in frontend/tailwind.config.js) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 720.00 Tm (   \(brand, surface, text, accent, shadow-card, shadow-voice\). Desktop sidebar \(Sidebar.tsx\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 707.50 Tm (   displays all 8 links \(hidden md:flex\), while mobile bottom bar \(MobileNav.tsx\) is) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 695.00 Tm (   md:hidden and displays only 4 links \(Home, Stock, Sales, Udhaar\), leaving Customers,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 682.50 Tm (   Reminders, Daily Reports, and Settings unreachable via mobile navigation taps \(though) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 670.00 Tm (   still reachable via URL or voice open_page\).) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 645.50 Tm (4.2 Feature-by-Feature Frontend Matrix) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 624.00 Tm (* [Dashboard] | Frontend Files: DashboardView.tsx, MetricsGrid.tsx, LowStockWidget.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 612.50 Tm (  RecentActivityWidget.tsx, TodayRemindersWidget.tsx | Implemented?: Yes | Connected to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 601.00 Tm (  Backend?: Yes \(GET /api/dashboard/metrics, PATCH /api/reminders/:id\) | Verified?: TypeScript) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 589.50 Tm (  compiles; runtime with live DB not tested in audit | Problems / Observations:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 578.00 Tm (  TodayRemindersWidget.tsx:15-18 handleToggle lacks try/catch \(unhandled promise rejection on) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 566.50 Tm (  API failure\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 555.00 Tm (* [Inventory / Stock] | Frontend Files: InventoryView.tsx | Implemented?: Yes | Connected to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 543.50 Tm (  Backend?: Yes \(GET/POST /api/products, POST /api/products/:id/adjust\) | Verified?: TypeScript) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 532.00 Tm (  compiles; runtime not tested | Problems / Observations: Edit product \(PATCH\) and Delete) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 520.50 Tm (  product \(DELETE\) UI controls do not exist. newProd has default strings \(stock: '10', price:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 509.00 Tm (  '50'\). Search/filters run client-side on preloaded products.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 497.50 Tm (* [Sales & Billing] | Frontend Files: SalesView.tsx | Implemented?: Yes | Connected to Backend?:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 486.00 Tm (  Yes \(GET /api/transactions, POST /api/transactions/sale\) | Verified?: TypeScript compiles;) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 474.50 Tm (  runtime not tested | Problems / Observations: Cash/general product sale only; cannot attach a) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 463.00 Tm (  customer or convert a sale into udhaar directly. No manual Undo UI button even though status) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 451.50 Tm (  === 'undone' rendering exists \(SalesView.tsx:151\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 440.00 Tm (* [Udhaar / Khata] | Frontend Files: UdhaarView.tsx | Implemented?: Yes | Connected to Backend?:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 428.50 Tm (  Yes \(POST /api/customers/:id/credit, POST /api/customers/:id/payment\) | Verified?: TypeScript) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 417.00 Tm (  compiles; runtime not tested | Problems / Observations: Displays "Highest Due" badge strictly) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 405.50 Tm (  on index === 0 \(UdhaarView.tsx:123\), relying on backend sort order \(creditBalance: -1\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 394.00 Tm (* [Customers] | Frontend Files: CustomersView.tsx | Implemented?: Yes | Connected to Backend?:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 382.50 Tm (  Yes \(GET/POST /api/customers, GET /api/customers/:id/transactions\) | Verified?: TypeScript) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 371.00 Tm (  compiles; runtime not tested | Problems / Observations: form.notes state exists) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 359.50 Tm (  \(CustomersView.tsx:14\) and is sent on submit, but no notes input field is rendered in JSX.) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 348.00 Tm (  Edit/Delete customer UI is missing. Modal error falls back gracefully.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 336.50 Tm (* [Reminders] | Frontend Files: RemindersView.tsx | Implemented?: Yes \(CRUD only\) | Connected to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 325.00 Tm (  Backend?: Yes \(GET/POST /api/reminders, PATCH/DELETE /api/reminders/:id\) | Verified?:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 313.50 Tm (  TypeScript compiles; runtime not tested | Problems / Observations: No active) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 302.00 Tm (  notification/alarm scheduler \(dueDate/dueTimeText are stored and shown, never triggered\). No) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 290.50 Tm (  UI edit flow for title/date/time. dueTimeText is free text \(default '09:00 AM'\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 279.00 Tm (* [Reports \("Aaj Ka Hisaab"\)] | Frontend Files: ReportsView.tsx | Implemented?: Yes \(Today only\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 267.50 Tm (  | Connected to Backend?: Yes \(GET /api/dashboard/daily-summary\) | Verified?: TypeScript) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 256.00 Tm (  compiles; runtime not tested | Problems / Observations: handleCopy \(ReportsView.tsx:22-26\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 244.50 Tm (  lacks try/catch around navigator.clipboard.writeText\(\). Only shows current IST day; no) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 233.00 Tm (  historical date filter, CSV/PDF export, or charts.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 221.50 Tm (* [Voice Assistant] | Frontend Files: VoiceAssistantWidget.tsx, VoiceContext.tsx, voiceTools.ts,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 210.00 Tm (  confirmationState.ts, audioUtils.ts, pcm-capture-worklet.js | Implemented?: Yes | Connected to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 198.50 Tm (  Backend?: Yes \(POST /api/voice/token + direct browser WebSocket to Gemini Live + REST APIs\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 187.00 Tm (  Verified?: Unit tests pass with mocked fetch \(8/8\); real mic / live Gemini WS not tested in) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 175.50 Tm (  audit | Problems / Observations: Depends on valid external GEMINI_API_KEY, browser) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 164.00 Tm (  AudioWorklet + mic permission, and v1alpha gemini-3.8-live availability.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 152.50 Tm (* [Settings] | Frontend Files: SettingsView.tsx | Implemented?: Minimal \(Demo Reset only\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 141.00 Tm (  Connected to Backend?: Yes \(POST /api/settings/reset-demo\) | Verified?: TypeScript compiles;) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 129.50 Tm (  runtime not tested | Problems / Observations: Contains only "Reset Demo Data" button with no) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 118.00 Tm (  confirmation dialog, risking accidental wipe of all DB collections on a single click.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 89.50 Tm (4.3 Partially Functional / Hidden / Missing UI Controls) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 76.00 Tm (- No Undo Button Anywhere in UI: RecentActivityWidget.tsx:29,36 and SalesView.tsx:151,158) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 63.50 Tm (   check tx.status === 'undone' and render strikethrough/"Undone" badges, but no view has an) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 3 of 16) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 6645 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (   Undo trigger and no /undo backend endpoint exists.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (- Hidden Customer notes Input: CustomersView.tsx:14,37 initializes notes: '' and submits it,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (   but lines 78-124 only render Name, Phone, Address, and Credit Limit.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (- Mobile Navigation Gap: MobileNav.tsx:5-10 excludes /customers, /reminders, /reports, and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 745.00 Tm (   /settings.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 732.50 Tm (- Unexposed Product/Customer Edit & Delete: Backend supports PATCH/DELETE /api/products/:id) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 720.00 Tm (   and PATCH/DELETE /api/customers/:id, but no buttons or forms call them.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 699.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 675.50 Tm (5. Complete Backend Analysis) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 649.50 Tm (- Framework & Entry Point: Express 4.22.3 \(CommonJS\) in backend/src/server.js. Loads dotenv,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 637.00 Tm (   configures cors\({ origin: FRONTEND_ORIGIN }\) \(http://localhost:5173 fallback\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 624.50 Tm (   express.json\(\), morgan\('dev'\), 7 route modules, a 4-argument Express error handler) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 612.00 Tm (   \(server.js:35-41\), connects to MongoDB via connectDB\(\), and calls app.listen\(PORT\) \(5000) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 599.50 Tm (   fallback\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 587.00 Tm (- Architecture: Routes \(backend/src/routes/*.js\) delegate most domain logic to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 574.50 Tm (   backend/src/services/businessService.js, except reminderRoutes.js and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 562.00 Tm (   transactionRoutes.js \(GET / and POST /sale pre-validation\) which interact with Mongoose) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 549.50 Tm (   models directly.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 537.00 Tm (- Middleware & Validators: No dedicated validation library \(zod/joi/express-validator\), no) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 524.50 Tm (   authentication middleware, and no helmet/security headers. Validation is ad-hoc if checks) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 512.00 Tm (   inside routes/services plus Mongoose schema constraints.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 499.50 Tm (- Error Handling & API Responses:) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 487.00 Tm (  - server.js:37 sets status = err.statusCode || 500 and returns { error: err.message ||) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 474.50 Tm ('Internal server error' }.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 462.00 Tm (  - Defect: Mongoose ValidationError and CastError \(e.g., invalid :id format on) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 449.50 Tm (PATCH/DELETE/GET /:id\) do not have .statusCode, so they fall through as HTTP 500 instead of) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 437.00 Tm (400/404. Also console.error\(err\) logs full stack/error objects.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 424.50 Tm (  - Response shapes are inconsistent across endpoints: GET/POST /api/products return raw) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 412.00 Tm (Mongoose documents/arrays, POST /adjust returns { product, transaction, message }, POST) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 399.50 Tm (/transactions/sale returns { success: true, transactions }, DELETE /api/reminders/:id returns {) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 387.00 Tm (success: true }.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 374.50 Tm (- Environment Configuration \(backend/.env\): Verified presence \(values NOT) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 362.00 Tm (   inspected/exposed\): PORT, MONGODB_URI \(mongodb:// local URI\), NODE_ENV, and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 349.50 Tm (   GEMINI_API_KEY are set; FRONTEND_ORIGIN is NOT set in backend/.env \(falls back to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 337.00 Tm (   'http://localhost:5173'\). A stale comment \(# Optional Gemini API Key ... offline NLP runs) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 324.50 Tm (   automatically without it\) remains in backend/.env.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 304.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 280.00 Tm (6. API Endpoint Inventory) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 254.00 Tm (All 23 endpoints registered across backend/src/server.js and backend/src/routes/*.js:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 233.50 Tm (* [GET] | Endpoint: /api/health | Purpose: Service health check | Route Handler / Service:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 222.00 Tm (  server.js:23 | Database Operation: None | Audit Status: Implemented, not runtime-tested \(DB) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 210.50 Tm (  down\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 199.00 Tm (* [GET] | Endpoint: /api/dashboard/metrics | Purpose: Today IST sales/profit, tx count, udhaar,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 187.50 Tm (  advance, low stock, recent activity, top 5 reminders | Route Handler / Service:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 176.00 Tm (  dashboardRoutes.js:6 -> getDashboardMetrics\(\) | Database Operation: Product.find,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 164.50 Tm (  Customer.find, Transaction.find \(x2\), Reminder.find | Audit Status: Implemented, not runtime-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 153.00 Tm (  tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 141.50 Tm (* [GET] | Endpoint: /api/dashboard/daily-summary | Purpose: Today IST totals & preformatted) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 130.00 Tm (  WhatsApp message text | Route Handler / Service: dashboardRoutes.js:15 -> getDailySummary\(\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 118.50 Tm (  Database Operation: Transaction.find, Product.find, Customer.find | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 107.00 Tm (  not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 95.50 Tm (* [GET] | Endpoint: /api/products | Purpose: List/filter products by regex search, category,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 84.00 Tm (  virtual stockStatus | Route Handler / Service: productRoutes.js:12 | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 72.50 Tm (  Product.find\(\).sort\({ name: 1 }\) | Audit Status: Implemented \(unescaped RegExp bug\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 61.00 Tm (* [POST] | Endpoint: /api/products | Purpose: Create product + inventory_add audit tx | Route) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 4 of 16) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 8079 >>
+stream
+BT /F1 8.5 Tf 1 0 0 1 42.00 795.00 Tm (  Handler / Service: productRoutes.js:35 -> createProductRecord\(\) | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  Product.findOne, Product.create, Transaction.create | Audit Status: Implemented \(falsy 0 bug) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  on minStock/costPrice\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 760.50 Tm (* [PATCH] | Endpoint: /api/products/:id | Purpose: Update product fields + tx log \(unused by UI\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 749.00 Tm (  | Route Handler / Service: productRoutes.js:48 -> updateProductRecord\(\) | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 737.50 Tm (  Product.findById, product.save, Transaction.create | Audit Status: Implemented, unused by UI,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 726.00 Tm (  not tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 714.50 Tm (* [DELETE] | Endpoint: /api/products/:id | Purpose: Delete product + tx log \(unused by UI\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 703.00 Tm (  Route Handler / Service: productRoutes.js:61 -> deleteProductRecord\(\) | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 691.50 Tm (  Product.findById, Product.findByIdAndDelete, Transaction.create | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 680.00 Tm (  unused by UI, not tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 668.50 Tm (* [POST] | Endpoint: /api/products/:id/adjust | Purpose: Adjust stock \(add, reduce, damage,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 657.00 Tm (  mark_ordered\) | Route Handler / Service: productRoutes.js:73 -> adjustProductStock\(\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 645.50 Tm (  Database Operation: Product.findById, product.save, Transaction.create | Audit Status:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 634.00 Tm (  Implemented, not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 622.50 Tm (* [GET] | Endpoint: /api/customers | Purpose: List/search customers sorted by highest credit due) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 611.00 Tm (  | Route Handler / Service: customerRoutes.js:14 | Database Operation: Customer.find\(\).sort\({) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 599.50 Tm (  creditBalance: -1, name: 1 }\) | Audit Status: Implemented \(unescaped RegExp bug\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 588.00 Tm (* [POST] | Endpoint: /api/customers | Purpose: Create customer + credit creation log tx | Route) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 576.50 Tm (  Handler / Service: customerRoutes.js:29 -> createCustomerRecord\(\) | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 565.00 Tm (  Customer.findOne, Customer.create, Transaction.create | Audit Status: Implemented \(falsy 0) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 553.50 Tm (  creditLimit bug\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 542.00 Tm (* [PATCH] | Endpoint: /api/customers/:id | Purpose: Update customer fields + tx log \(unused by) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 530.50 Tm (  UI\) | Route Handler / Service: customerRoutes.js:42 -> updateCustomerRecord\(\) | Database) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 519.00 Tm (  Operation: Customer.findById, customer.save, Transaction.create | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 507.50 Tm (  unused by UI, not tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 496.00 Tm (* [DELETE] | Endpoint: /api/customers/:id | Purpose: Delete customer + tx log \(unused by UI\) |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 484.50 Tm (  Route Handler / Service: customerRoutes.js:55 -> deleteCustomerRecord\(\) | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 473.00 Tm (  Customer.findById, Customer.findByIdAndDelete, Transaction.create | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 461.50 Tm (  unused by UI, not tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 450.00 Tm (* [GET] | Endpoint: /api/customers/:id/transactions | Purpose: Fetch up to 50 transactions for) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 438.50 Tm (  customer | Route Handler / Service: customerRoutes.js:67 | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 427.00 Tm (  Transaction.find\({ customer }\).sort\({ createdAt: -1 }\).limit\(50\) | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 415.50 Tm (  not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 404.00 Tm (* [POST] | Endpoint: /api/customers/:id/credit | Purpose: Add udhaar \(absorbs advanceBalance) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 392.50 Tm (  first\) | Route Handler / Service: customerRoutes.js:76 -> recordCustomerCredit\(\) | Database) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 381.00 Tm (  Operation: Customer.findById, customer.save, Transaction.create | Audit Status: Implemented) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 369.50 Tm (  \(does not enforce creditLimit\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 358.00 Tm (* [POST] | Endpoint: /api/customers/:id/payment | Purpose: Record payment \(reduces) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 346.50 Tm (  creditBalance, stores excess in advanceBalance\) | Route Handler / Service:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 335.00 Tm (  customerRoutes.js:91 -> recordCustomerPayment\(\) | Database Operation: Customer.findById,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 323.50 Tm (  customer.save, Transaction.create | Audit Status: Implemented, not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 312.00 Tm (* [GET] | Endpoint: /api/transactions | Purpose: Query transactions by type, status, search,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 300.50 Tm (  limit \(max 500\) | Route Handler / Service: transactionRoutes.js:9 | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 289.00 Tm (  Transaction.find\(\).sort\({ createdAt: -1 }\).limit\(max\) | Audit Status: Implemented \(unescaped) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 277.50 Tm (  RegExp bug\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 266.00 Tm (* [POST] | Endpoint: /api/transactions/sale | Purpose: Record 1..N sale line items with pre-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 254.50 Tm (  validated stock check | Route Handler / Service: transactionRoutes.js:32 ->) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 243.00 Tm (  adjustProductStock\(\) loop | Database Operation: Product.find, looped Product.findById + save +) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 231.50 Tm (  Transaction.create | Audit Status: Implemented \(lacks DB transaction rollback\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 220.00 Tm (* [GET] | Endpoint: /api/reminders | Purpose: List reminders ordered by incomplete first,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 208.50 Tm (  dueDate asc | Route Handler / Service: reminderRoutes.js:32 | Database Operation:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 197.00 Tm (  Reminder.find\(\).sort\({ completed: 1, dueDate: 1 }\) | Audit Status: Implemented, not runtime-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 185.50 Tm (  tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 174.00 Tm (* [POST] | Endpoint: /api/reminders | Purpose: Create reminder with IST +05:30 date/time parsing) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 162.50 Tm (  | Route Handler / Service: reminderRoutes.js:41 | Database Operation: Reminder.create | Audit) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 151.00 Tm (  Status: Implemented, not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 139.50 Tm (* [PATCH] | Endpoint: /api/reminders/:id | Purpose: Update reminder fields | Route Handler /) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 128.00 Tm (  Service: reminderRoutes.js:60 | Database Operation: Reminder.findByIdAndUpdate | Audit Status:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 116.50 Tm (  Implemented \(mass-assignment { ...req.body }, no runValidators\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 105.00 Tm (* [DELETE] | Endpoint: /api/reminders/:id | Purpose: Delete reminder | Route Handler / Service:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 93.50 Tm (  reminderRoutes.js:74 | Database Operation: Reminder.findByIdAndDelete | Audit Status:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 82.00 Tm (  Implemented, not runtime-tested) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 70.50 Tm (* [POST] | Endpoint: /api/settings/reset-demo | Purpose: Wipes all 4 collections and inserts) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 5 of 16) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 6321 >>
+stream
+BT /F1 8.5 Tf 1 0 0 1 42.00 795.00 Tm (  Kirana demo dataset | Route Handler / Service: settingsRoutes.js -> seedDatabase\(\) | Database) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  Operation: deleteMany\({}\) + insertMany\(\) across all 4 models | Audit Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  destructive, unauthenticated) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 760.50 Tm (* [POST] | Endpoint: /api/voice/token | Purpose: Mints single-use Gemini Live v1alpha ephemeral) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 749.00 Tm (  auth token | Route Handler / Service: voiceRoutes.js:417 | Database Operation: None | Audit) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 737.50 Tm (  Status: Mock/unit-tested for 503 & 429; live Gemini call not executed in audit) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 713.00 Tm (\(Count: 23 endpoints including /api/health, /api/settings/reset-demo, and /api/voice/token.\)) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 692.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 668.50 Tm (7. Database Architecture) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 642.50 Tm (- Database Engine: MongoDB via Mongoose 8.24.11 \(backend/src/config/db.js\). Default fallback) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 630.00 Tm (   URI is mongodb://127.0.0.1:27017/kaamkibaat.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 617.50 Tm (- Collections \(4 Mongoose Models\):) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 593.00 Tm (7.1 Product \(backend/src/models/Product.js, collection products\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 579.50 Tm (- name \(String, required, trimmed\), category \(String, default 'General'\), unit \(String,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 567.00 Tm (   default 'unit'\), stock \(Number, required, default 0, min 0\), minStock \(Number, default 5,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 554.50 Tm (   min 0\), price \(Number, required, default 0, min 0\), costPrice \(Number, default 0, min 0\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 542.00 Tm (   aliases \([String], lowercased, trimmed\), isOrdered \(Boolean, default false\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 529.50 Tm (   lastRestockedAt \(Date, default null\), timestamps: true.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 517.00 Tm (- Virtual: stockStatus \('out_of_stock' if <= 0, 'low' if <= minStock, else 'healthy'\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 504.50 Tm (- Indexes: Only default _id \(no unique index on name, no text index on name/aliases\).) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 480.00 Tm (7.2 Customer \(backend/src/models/Customer.js, collection customers\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 466.50 Tm (- name \(String, required, trimmed\), phone \(String, default ''\), address \(String, default) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 454.00 Tm (   ''\), creditBalance \(Number, default 0, min 0\), advanceBalance \(Number, default 0, min 0\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 441.50 Tm (   creditLimit \(Number, default 5000, min 0\), notes \(String, default ''\), timestamps: true.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 429.00 Tm (- Indexes: Default _id only.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 404.50 Tm (7.3 Transaction \(backend/src/models/Transaction.js, collection transactions\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 391.00 Tm (- type \(String, enum ['sale', 'inventory_add', 'inventory_reduce', 'inventory_damage',) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 378.50 Tm (   'credit', 'payment', 'reminder'], required\), status \(String, enum ['completed',) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 366.00 Tm (   'undone'], default 'completed'\), description \(String, required\), amount \(Number, default) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 353.50 Tm (   0\), profit \(Number, default 0\), quantity \(Number, default 0\), unit \(String, default ''\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 341.00 Tm (   product \(ObjectId ref 'Product', nullable\), productName \(String\), customer \(ObjectId ref) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 328.50 Tm (   'Customer', nullable\), customerName \(String\), batchId \(String, nullable\), previousState) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 316.00 Tm (   \(Mixed, nullable\), undoneAt \(Date, nullable\), timestamps: true.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 303.50 Tm (- Indexes: Default _id only \(no index on createdAt or customer, despite frequent time-range) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 291.00 Tm (   and customer filters\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 278.50 Tm (- Schema Artifact: previousState, undoneAt, status: 'undone', and reminder enum value remain) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 266.00 Tm (   from an earlier design, though no undo feature or reminder-type transaction creation) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 253.50 Tm (   currently exists.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 229.00 Tm (7.4 Reminder \(backend/src/models/Reminder.js, collection reminders\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 215.50 Tm (- title \(String, required, trimmed\), dueDate \(Date, required\), dueTimeText \(String, default) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 203.00 Tm (   '09:00 AM'\), priority \(String, enum ['low', 'medium', 'high'], default 'medium'\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 190.50 Tm (   completed \(Boolean, default false\), timestamps: true.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 166.00 Tm (7.5 Entity Relationships & Integrity Notes) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 152.50 Tm (- Transaction.product -> Product._id \(1-to-many optional ref, plus denormalized productName) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 140.00 Tm (   preserved if deleted\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 127.50 Tm (- Transaction.customer -> Customer._id \(1-to-many optional ref, plus denormalized) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 115.00 Tm (   customerName\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 102.50 Tm (- Reminder is standalone \(no foreign keys to Product or Customer\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 90.00 Tm (- Integrity Weakness: Uniqueness on Product.name and Customer.name is checked only in) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 77.50 Tm (   application code \(findOne case-insensitive regex\) without DB unique indexes, leaving race) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 65.00 Tm (   conditions possible. Deleting a product/customer does not cascade to historical) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 6 of 16) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 6637 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (   transactions \(relying on denormalized names\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 774.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 750.50 Tm (8. Gemini API and AI/ML Analysis) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 724.50 Tm (- Integration Type: Gemini Live API \(real-time bidirectional WebSocket audio streaming +) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 712.00 Tm (   function calling\), NOT standard stateless REST generateContent.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 699.50 Tm (- SDK & Model: @google/genai \(3.6.1\) on both backend and frontend. Model locked to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 687.00 Tm (   models/gemini-3.8-live on backend \(backend/src/routes/voiceRoutes.js:6,440\) and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 674.50 Tm (   gemini-3.8-live on frontend \(frontend/src/context/VoiceContext.tsx:544\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 662.00 Tm (- Call Split \(Backend vs. Frontend\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 649.50 Tm (  - Backend \(POST /api/voice/token\): Mints single-use \(uses: 1\) v1alpha ephemeral auth tokens) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 637.00 Tm (via client.authTokens.create\(...\) with expireTime \(+30 min\), newSessionExpireTime \(+60 s\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 624.50 Tm (locked liveConnectConstraints \(responseModalities: ['AUDIO'], inputAudioTranscription: {},) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 612.00 Tm (outputAudioTranscription: {}, contextWindowCompression: { slidingWindow: {} }, 18) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 599.50 Tm (TOOL_DECLARATIONS, and SYSTEM_INSTRUCTION\). thinking_config/thinking_level is explicitly) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 587.00 Tm (omitted.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 574.50 Tm (  - Frontend \(VoiceContext.tsx:537-556\): Uses the minted ephemeral token as apiKey in new) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 562.00 Tm (GoogleGenAI\({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } }\) to open) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 549.50 Tm (ai.live.connect\(...\) directly from the browser.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 537.00 Tm (- Prompts & Tool Calling: SYSTEM_INSTRUCTION \(voiceRoutes.js:8-21\) instructs KaamKiBaat to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 524.50 Tm (   reply concisely in Hindi, Hinglish, Marathi, or English, always use IST) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 512.00 Tm (   \(get_current_time\), disambiguate matching records, repeat details, and invoke tools) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 499.50 Tm (   rather than fabricating store figures. Structured function calling replaces free-text) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 487.00 Tm (   JSON parsing:) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 474.50 Tm (  - 9 Read Tools \(execute immediately\): get_current_time, get_dashboard_metrics,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 462.00 Tm (get_daily_summary, search_products, list_low_stock, search_customers, get_customer_history,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 449.50 Tm (list_reminders, open_page.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 437.00 Tm (  - 9 Write Tools \(all behavior: Behavior.BLOCKING, gated by Confirmation Card\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 424.50 Tm (create_reminder, complete_reminder, delete_reminder, add_product, adjust_stock, record_sale,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 412.00 Tm (add_customer, add_udhaar, record_payment.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 399.50 Tm (  - Restricted operations \(reset_demo, delete_product, delete_customer\) are excluded from) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 387.00 Tm (declarations and rejected if called \(voiceRoutes.js:47 check; VoiceContext.tsx:387\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 374.50 Tm (- AI Workflow Verification:) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 362.00 Tm (  - User command -> AI interpretation -> Intent/Tool call -> Client entity resolution & pre-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 349.50 Tm (validation \(prepareWriteAction\) -> UI Confirmation Card \(60s TTL, new utterance check\) ->) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 337.00 Tm (Confirmed REST API execution \(executeConfirmedWriteAction\) -> Backend DB write & response ->) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 324.50 Tm (Tool response / [System: ...] status sent back to Live session.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 312.00 Tm (  - Important Nuance: Pre-validation and fuzzy matching \(fuzzyMatchProducts,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 299.50 Tm (fuzzyMatchCustomers, Levenshtein distance <= 1-2, Hindi/Marathi synonyms like) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 287.00 Tm (cheeni/chawal/doodh/namak/pav\) happen in frontend/src/lib/voiceTools.ts before creating the) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 274.50 Tm (confirmation card, and execution calls the existing REST endpoints only after explicit UI click) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 262.00 Tm (or verbal confirmation in a subsequent utterance \(isNewConfirmationUtterance\). sendToolResponse) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 249.50 Tm (\(VoiceContext.tsx:404\) sends { status: 'confirmation_required' } immediately so the Live model) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 237.00 Tm (asks the user to confirm, and actual execution result is injected via) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 224.50 Tm (session.sendRealtimeInput\({ text: '[System: Action confirmed...]' }\) \(VoiceContext.tsx:190\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 212.00 Tm (rather than blocking the WebSocket tool response for 60 seconds.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 199.50 Tm (- Resilience & Rate Limiting: IP sliding-window rate limiter on /api/voice/token \(20) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 187.00 Tm (   requests / 60s, in-memory Map\); upstream 429 mapped to HTTP 429; goAway reconnect with) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 174.50 Tm (   sessionResumption handle \(VoiceContext.tsx:415-425, 564-581\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 154.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 130.00 Tm (9. Voice Assistant Analysis) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 104.00 Tm (- Speech Recognition & Synthesis: Handled server-side inside Google's Gemini Live audio-to-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 91.50 Tm (   audio model \(gemini-3.8-live with responseModalities: ['AUDIO'], inputAudioTranscription,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 79.00 Tm (   outputAudioTranscription\), NOT browser Web Speech API) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 66.50 Tm (   \(SpeechRecognition/speechSynthesis\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 7 of 16) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 6942 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (- Audio Capture Pipeline:) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (  - navigator.mediaDevices.getUserMedia\({ audio: { channelCount: 1, sampleRate: 16000,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (echoCancellation: true, noiseSuppression: true, autoGainControl: true } }\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (\(VoiceContext.tsx:647-655\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 745.00 Tm (  - AudioContext\({ sampleRate: 16000 }\) loads frontend/public/pcm-capture-worklet.js) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 732.50 Tm (\(PcmCaptureProcessor\), which downsamples if hardware runs at another rate, buffers 1600-sample) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 720.00 Tm (frames \(~100 ms\), converts Float32 -> Int16 little-endian PCM, and streams base64 chunks with) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 707.50 Tm (mimeType: 'audio/pcm;rate=16000'.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 695.00 Tm (  - Mic starts off until the user taps the floating button rendered across all views via) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 682.50 Tm (Layout.tsx:18 -> VoiceAssistantWidget.tsx.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 670.00 Tm (- Audio Playback & Barge-In: PcmPlaybackQueue \(frontend/src/lib/audioUtils.ts:32-107\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 657.50 Tm (   decodes base64 Int16 24 kHz PCM chunks onto a 24000 Hz AudioContext. On) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 645.00 Tm (   serverContent.interrupted, playbackQueueRef.current?.clear\(\) stops queued audio sources) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 632.50 Tm (   cleanly.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 620.00 Tm (- Confirmation Safety Guard \(VoiceContext.tsx & confirmationState.ts\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 607.50 Tm (  - 60-second TTL countdown, executedCallIdsRef idempotency guard, recentSignaturesRef \(8s) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 595.00 Tm (duplicate-signature cooldown\), toolCallCancellation cleanup, and isNewConfirmationUtterance) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 582.50 Tm (requiring the confirming utterance sequence/timestamp to occur strictly after card creation.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 570.00 Tm (  - Note: recentSignaturesRef \(VoiceContext.tsx:343-348\) suppresses an identical write) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 557.50 Tm (signature within 8 seconds \(intended as double-execution protection, though it would also block) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 545.00 Tm (a legitimate back-to-back repeat of the exact same sale/payment within 8 seconds\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 532.50 Tm (- 7-Step Voice Pipeline Verification Matrix:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 512.00 Tm (* [1. Receive spoken command \(Mic + AudioWorklet\)] | Code Support: Implemented) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 500.50 Tm (  \(VoiceContext.tsx, pcm-capture-worklet.js\) | Runtime / Audit Verification Status: Implemented,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 489.00 Tm (  not verified in real browser mic during audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 477.50 Tm (* [2. Convert speech to text \(inputAudioTranscription\)] | Code Support: Configured on Gemini) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 466.00 Tm (  Live token & client | Runtime / Audit Verification Status: Implemented, not verified in live) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 454.50 Tm (  session during audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 443.00 Tm (* [3. Understand user intent \(gemini-3.8-live\)] | Code Support: Prompted + 18 TOOL_DECLARATIONS) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 431.50 Tm (  | Runtime / Audit Verification Status: Implemented, not verified in live session during audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 420.00 Tm (* [4. Extract entities + fuzzy match] | Code Support: Implemented \(voiceTools.ts fuzzy/synonym) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 408.50 Tm (  helpers\) | Runtime / Audit Verification Status: Verified in mocked unit test \("cheeni" ->) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 397.00 Tm (  Sugar, "Suresh" disambiguation\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 385.50 Tm (* [5. Execute business operation \(Confirmed REST write\)] | Code Support: Implemented) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 374.00 Tm (  \(prepareWriteAction -> confirmation -> executeConfirmedWriteAction\) | Runtime / Audit) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 362.50 Tm (  Verification Status: Verified in mocked unit test \(fetch spy\); not end-to-end DB verified in) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 351.00 Tm (  audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 339.50 Tm (* [6. Return result to session \(sendToolResponse / [System: ...]\)] | Code Support: Implemented) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 328.00 Tm (  \(VoiceContext.tsx:190,404\) | Runtime / Audit Verification Status: Implemented, not verified in) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 316.50 Tm (  live session during audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 305.00 Tm (* [7. Speak response back \(PcmPlaybackQueue 24kHz\)] | Code Support: Implemented \(audioUtils.ts\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 293.50 Tm (  | Runtime / Audit Verification Status: Implemented, not verified against browser audio output) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 282.00 Tm (  in audit) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 257.50 Tm (- Language Support Assessment \(Hindi, Marathi, Hinglish, English\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 245.00 Tm (  - Code-level support: Yes -- System prompt specifies all four languages; Noto Sans Devanagari) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 232.50 Tm (font is loaded; classifyConfirmationUtterance handles English \(yes/no\), Hindi/Hinglish) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 220.00 Tm (\(haan/nahi/kar do/mat karo\), Marathi \(hoy/nako/kara/???/????\), and Devanagari \(Haan) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 207.50 Tm (\(Devanagari\)/Nahin \(Devanagari\)\); PRODUCT_SYNONYMS includes Hindi \(cheeni, chawal, doodh,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 195.00 Tm (namak, tel, chai\) and Marathi \(sakhar, tandul, meeth, chaha, pav\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 182.50 Tm (  - Tested status: Utterance classifier and "cheeni" synonym lookup are unit-tested. Real) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 170.00 Tm (spoken ASR/TTS accuracy across Hindi, Marathi, Hinglish, and English has not been empirically) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 157.50 Tm (tested in this audit.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 137.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 113.00 Tm (10. Business Logic Analysis) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 87.00 Tm (- Inventory \(businessService.js:114-353\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 74.50 Tm (  - createProductRecord: Checks duplicate name case-insensitively. Bug: minStock: Math.max\(0,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 62.00 Tm (Number\(minStock\) || 5\) \(line 142\) and costPrice: Math.max\(0, Number\(costPrice\) ||) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 8 of 16) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 7549 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (Math.round\(\(Number\(price\) || 0\) * 0.85\)\) \(line 144\) use || instead of nullish checks \(??\),) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (silently overriding an intentional 0 minStock to 5 and 0 costPrice to 85% of selling price.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (Note voiceTools.ts actually sends minStock: 0 when specified, which triggers this backend bug.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (  - adjustProductStock: Prevents negative stock on reduce/damage/sale \(product.stock < qty\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 745.00 Tm (Resets isOrdered = false on add.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 732.50 Tm (  - Low-stock detection: stock <= minStock \(both Product.stockStatus virtual and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 720.00 Tm (businessService.js queries\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 707.50 Tm (- Sales \(transactionRoutes.js:32-81, businessService.js:315-321\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 695.00 Tm (  - Multi-line pre-validation aggregates quantities per productId \(preventing split duplicate) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 682.50 Tm (lines from bypassing stock limits\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 670.00 Tm (  - Total & profit are computed server-side \(qty  price; if costPrice <= 0, profit assumes 15%) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 657.50 Tm (margin: cost = price  0.85\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 645.00 Tm (  - Concurrency / Atomicity Defect: Sequential for \(const item of items\) await) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 632.50 Tm (adjustProductStock\(...\) without a MongoDB replica-set transaction or atomic findOneAndUpdate\({) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 620.00 Tm (_id, stock: { $gte: qty } }\) check means concurrent requests could oversell stock, and a mid-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 607.50 Tm (batch write error leaves partial inventory deductions uncommitted/unrolled.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 595.00 Tm (- Customers & Udhaar / Khata \(businessService.js:355-572\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 582.50 Tm (  - Duplicate customer name rejected \(findOne regex\). Bug: creditLimit: Math.max\(0,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 570.00 Tm (Number\(creditLimit\) || 5000\) \(line 374\) resets explicit 0 to 5000.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 557.50 Tm (  - Credit addition absorbs advanceBalance first before increasing creditBalance.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 545.00 Tm (  - Payment reduces creditBalance and rolls overpayment into advanceBalance.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 532.50 Tm (  - Missing Business Rule: creditLimit is stored and rendered in UI \(UdhaarView.tsx,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 520.00 Tm (CustomersView.tsx\) and returned by search_customers, but recordCustomerCredit) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 507.50 Tm (\(businessService.js:470-518\) never checks or warns against creditLimit.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 495.00 Tm (- Reminders \(reminderRoutes.js:6-84\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 482.50 Tm (  - IST +05:30 parsing handles YYYY-MM-DD and HH:MM AM/PM. Gap: Updating only dueTimeText in) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 470.00 Tm (PATCH /api/reminders/:id does not update dueDate \(line 63 only recalculates when) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 457.50 Tm (updates.dueDate !== undefined\). Missing feature: Zero background scheduling or browser/UI alert) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 445.00 Tm (delivery when reminders come due.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 424.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 400.50 Tm (11. Security Audit) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 374.50 Tm (* [Critical] | Finding: Unauthenticated Public API + Destructive Reset Endpoint | Location &) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 363.00 Tm (  Evidence: backend/src/server.js, all routes under /api/*,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 351.50 Tm (  backend/src/routes/settingsRoutes.js:7-17 | Impact: Zero authentication/authorization across) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 340.00 Tm (  the entire app. Any client reaching /api can read all customer phone) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 328.50 Tm (  numbers/addresses/balances, modify inventory/sales, mint Gemini Live tokens \(billable quota\),) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 317.00 Tm (  or wipe all 4 DB collections via POST /api/settings/reset-demo.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 305.50 Tm (* [High] | Finding: NoSQL RegExp Injection / ReDoS | Location & Evidence: productRoutes.js:20,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 294.00 Tm (  customerRoutes.js:19, transactionRoutes.js:16, businessService.js:125,363 | Impact: new) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 282.50 Tm (  RegExp\(String\(search\).trim\(\), 'i'\) constructs regexes from unsanitized query/body strings.) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 271.00 Tm (  Malformed patterns throw unhandled 500 SyntaxError, and crafted regexes risk event-loop ReDoS.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 259.50 Tm (* [Medium] | Finding: Unvalidated Object Spreading / Mass Assignment | Location & Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 248.00 Tm (  reminderRoutes.js:62,66, productRoutes.js:41, customerRoutes.js:35 | Impact: PATCH) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 236.50 Tm (  /api/reminders/:id passes { ...req.body } directly into Reminder.findByIdAndUpdate without) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 225.00 Tm (  field allowlisting or runValidators: true. POST handlers spread ...req.body.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 213.50 Tm (* [Medium] | Finding: Permissive Single-Origin CORS Default & Missing Deployment Origin |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 202.00 Tm (  Location & Evidence: backend/src/server.js:17-19, backend/.env | Impact: Restricts CORS to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 190.50 Tm (  FRONTEND_ORIGIN \(good for localhost\), defaulting to http://localhost:5173, but FRONTEND_ORIGIN) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 179.00 Tm (  is absent in backend/.env and note CORS alone does not block server-to-server curl calls.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 167.50 Tm (* [Medium] | Finding: In-Memory Rate Limiter Only on Token Minting | Location & Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 156.00 Tm (  backend/src/routes/voiceRoutes.js:397-415 | Impact: tokenRateLimiter \(20 req/60s per IP\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 144.50 Tm (  resets on server restart, does not share state across instances, relies on req.ip without) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 133.00 Tm (  trust proxy configuration, and other endpoints have no rate limiting.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 121.50 Tm (* [Low] | Finding: PII Exposure on Manual Customer Endpoint vs. Voice Filtering | Location &) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 110.00 Tm (  Evidence: customerRoutes.js:14-23, voiceTools.ts:504-512 | Impact: Voice tools properly strip) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 98.50 Tm (  phone, address, notes, costPrice, and aliases before returning to Gemini, while) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 87.00 Tm (  unauthenticated GET /api/customers still returns raw phone/address/notes publicly.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 75.50 Tm (* [Low / Good] | Finding: Secret Storage & Ephemeral Token Design | Location & Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 64.00 Tm (  .gitignore:3, backend/.env, voiceRoutes.js:420-467 | Impact: GEMINI_API_KEY is kept server-) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 9 of 16) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 22 0 R >>
+endobj
+24 0 obj
+<< /Length 5317 >>
+stream
+BT /F1 8.5 Tf 1 0 0 1 42.00 795.00 Tm (  side \(backend/.env confirmed gitignored via git check-ignore\), single-use short-lived) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  ephemeral tokens \(uses: 1, newSessionExpireTime: +60s\) avoid shipping the master API key to) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  the browser. No hardcoded secrets found in source. Error middleware logs full err server-side) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 760.50 Tm (  \(server.js:36\) and returns err.message.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 736.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 712.00 Tm (12. Project Folder Structure) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 686.00 Tm (Actual workspace tree \(excluding node_modules/, .git/, frontend/dist/\):) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 665.50 Tm (KaamKiBaat-main/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 655.50 Tm (|-- .gitignore) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 645.50 Tm (|-- package.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 635.50 Tm (|-- README.md) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 625.50 Tm (|-- backend/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 615.50 Tm (|   |-- .env                          \(present, gitignored\)) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 605.50 Tm (|   |-- .env.example) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 595.50 Tm (|   |-- package.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 585.50 Tm (|   |-- package-lock.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 575.50 Tm (|   |-- src/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 565.50 Tm (|   |   |-- config/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 555.50 Tm (|   |   |   |-- db.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 545.50 Tm (|   |   |   `-- seed.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 535.50 Tm (|   |   |-- models/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 525.50 Tm (|   |   |   |-- Customer.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 515.50 Tm (|   |   |   |-- Product.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 505.50 Tm (|   |   |   |-- Reminder.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 495.50 Tm (|   |   |   `-- Transaction.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 485.50 Tm (|   |   |-- routes/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 475.50 Tm (|   |   |   |-- customerRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 465.50 Tm (|   |   |   |-- dashboardRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 455.50 Tm (|   |   |   |-- productRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 445.50 Tm (|   |   |   |-- reminderRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 435.50 Tm (|   |   |   |-- settingsRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 425.50 Tm (|   |   |   |-- transactionRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 415.50 Tm (|   |   |   `-- voiceRoutes.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 405.50 Tm (|   |   |-- services/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 395.50 Tm (|   |   |   `-- businessService.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 385.50 Tm (|   |   `-- server.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 375.50 Tm (|   `-- test/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 365.50 Tm (|       `-- voiceRoutes.test.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 355.50 Tm (`-- frontend/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 345.50 Tm (    |-- index.html) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 335.50 Tm (    |-- package.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 325.50 Tm (    |-- package-lock.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 315.50 Tm (    |-- postcss.config.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 305.50 Tm (    |-- tailwind.config.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 295.50 Tm (    |-- tsconfig.json) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 285.50 Tm (    |-- tsconfig.tsbuildinfo) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 275.50 Tm (    |-- vite.config.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 265.50 Tm (    |-- public/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 255.50 Tm (    |   |-- logo.svg) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 245.50 Tm (    |   `-- pcm-capture-worklet.js) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 235.50 Tm (    |-- scripts/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 225.50 Tm (    |   `-- run-voice-tests.mjs) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 215.50 Tm (    `-- src/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 205.50 Tm (        |-- App.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 195.50 Tm (        |-- index.css) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 185.50 Tm (        |-- main.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 175.50 Tm (        |-- api/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 165.50 Tm (        |   `-- client.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 155.50 Tm (        |-- components/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 145.50 Tm (        |   |-- dashboard/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 135.50 Tm (        |   |   |-- LowStockWidget.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 125.50 Tm (        |   |   |-- MetricsGrid.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 115.50 Tm (        |   |   |-- RecentActivityWidget.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 105.50 Tm (        |   |   `-- TodayRemindersWidget.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 95.50 Tm (        |   |-- layout/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 85.50 Tm (        |   |   |-- Layout.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 75.50 Tm (        |   |   |-- MobileNav.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 65.50 Tm (        |   |   |-- Navbar.tsx) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 10 of 16) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 24 0 R >>
+endobj
+26 0 obj
+<< /Length 5089 >>
+stream
+BT /F3 7.8 Tf 1 0 0 1 42.00 795.00 Tm (        |   |   `-- Sidebar.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 785.00 Tm (        |   `-- voice/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 775.00 Tm (        |       `-- VoiceAssistantWidget.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 765.00 Tm (        |-- context/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 755.00 Tm (        |   |-- BusinessContext.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 745.00 Tm (        |   |-- ToastContext.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 735.00 Tm (        |   `-- VoiceContext.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 725.00 Tm (        |-- lib/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 715.00 Tm (        |   |-- audioUtils.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 705.00 Tm (        |   |-- confirmationState.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 695.00 Tm (        |   |-- voiceTools.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 685.00 Tm (        |   `-- __tests__/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 675.00 Tm (        |       `-- voiceToolsAndConfirmation.test.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 665.00 Tm (        |-- types/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 655.00 Tm (        |   `-- index.ts) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 645.00 Tm (        `-- views/) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 635.00 Tm (            |-- CustomersView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 625.00 Tm (            |-- DashboardView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 615.00 Tm (            |-- InventoryView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 605.00 Tm (            |-- RemindersView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 595.00 Tm (            |-- ReportsView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 585.00 Tm (            |-- SalesView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 575.00 Tm (            |-- SettingsView.tsx) Tj ET
+BT /F3 7.8 Tf 1 0 0 1 42.00 565.00 Tm (            `-- UdhaarView.tsx) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 547.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 523.00 Tm (13. Dependencies and Versions) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 493.00 Tm (Root \(package.json\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 479.50 Tm (- Scripts: dev:backend, dev:frontend, seed, build. Dependencies: none.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 455.00 Tm (Backend \(backend/package.json\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 441.50 Tm (- Scripts: start \(node src/server.js\), dev \(node --watch src/server.js\), seed \(node) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 429.00 Tm (   src/config/seed.js\), test \(node --test test/*.test.js\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 416.50 Tm (- Dependencies \(declared -> installed\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 404.00 Tm (  - @google/genai: ^3.6.1 -> 3.6.1 \(AI / Gemini Live token minting\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 391.50 Tm (  - cors: ^2.8.5 -> 2.8.6) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 379.00 Tm (  - dotenv: ^16.4.7 -> 16.6.1) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 366.50 Tm (  - express: ^4.21.2 -> 4.22.3) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 354.00 Tm (  - mongoose: ^8.9.2 -> 8.24.11 \(MongoDB ODM\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 341.50 Tm (  - morgan: ^1.10.0 -> 1.12.1) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 317.00 Tm (Frontend \(frontend/package.json\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 303.50 Tm (- Scripts: dev \(vite\), build \(tsc --noEmit && vite build\), preview \(vite preview\), test) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 291.00 Tm (   \(node scripts/run-voice-tests.mjs\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 278.50 Tm (- Dependencies \(declared -> installed\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 266.00 Tm (  - @google/genai: ^3.6.1 -> 3.6.1 \(Browser Gemini Live WebSocket client\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 253.50 Tm (  - lucide-react: ^0.468.0 -> 0.468.0) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 241.00 Tm (  - react: ^18.3.1 -> 18.3.1) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 228.50 Tm (  - react-dom: ^18.3.1 -> 18.3.1) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 216.00 Tm (  - react-router-dom: ^7.1.1 -> 7.18.7) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 203.50 Tm (- DevDependencies \(declared -> installed\):) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 191.00 Tm (  - @types/react: ^18.3.0 -> 18.3.32) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 178.50 Tm (  - @types/react-dom: ^18.3.0 -> 18.3.7) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 166.00 Tm (  - @vitejs/plugin-react: ^4.3.4 -> 4.7.0) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 153.50 Tm (  - autoprefixer: ^10.4.20 -> 10.7.1) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 141.00 Tm (  - postcss: ^8.4.49 -> 8.5.34) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 128.50 Tm (  - tailwindcss: ^3.4.17 -> 3.4.19) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 116.00 Tm (  - typescript: ^5.6.3 -> 5.9.3) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 91.50 Tm (Dependency Observations) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 78.00 Tm (- Duplicated Dependency Across Packages: @google/genai is installed in both backend and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 65.50 Tm (   frontend by design \(backend mints v1alpha auth tokens; frontend opens WebSocket) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 11 of 16) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 26 0 R >>
+endobj
+28 0 obj
+<< /Length 7239 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (   ai.live.connect\), though this contributes to the large 739.69 kB frontend JS bundle.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (- No Unused/Conflicting Package Errors Found: All declared dependencies are actively) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (   imported cleanly across frontend/src and backend/src. Note backend/package.json uses Node) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (   ^8.x/^4.x \(no Express 5 breaking change\), and Vite resolved to 7.3.8 \(@vitejs/plugin-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 745.00 Tm (   react ^4.3.4 resolved to 4.7.0\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 724.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 700.50 Tm (14. Build and Runtime Test Results) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 674.50 Tm (Safe, non-destructive verification commands executed during this audit:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 654.00 Tm (* [TypeScript Typecheck] | Exact Command: .\\frontend\\node_modules\\.bin\\tsc.cmd -p) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 642.50 Tm (  frontend\\tsconfig.json --noEmit | Result: PASS \(Exit 0, 0 errors\) | Scope & Limitations:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 631.00 Tm (  Verifies static types across frontend/src \(tsc 5.9.3\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 619.50 Tm (* [Frontend Production Build] | Exact Command: Push-Location frontend;) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 608.00 Tm (  .\\node_modules\\.bin\\vite.cmd build --outDir <scratch> | Result: PASS \(Exit 0, built in 4.93s,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 596.50 Tm (  1621 modules\) | Scope & Limitations: Outputs index.html \(0.97 kB\), CSS \(21.12 kB\), JS \(739.69) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 585.00 Tm (  kB chunk > 500 kB warning\). Note: running Vite from repo root instead of frontend/ misses) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 573.50 Tm (  Tailwind config \(4.95 kB CSS warning\); npm run build runs from frontend/.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 562.00 Tm (* [Frontend Voice Unit Tests] | Exact Command: npm.cmd --prefix frontend test | Result: PASS) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 550.50 Tm (  \(8/8 tests, 0 failures, 829.6 ms\) | Scope & Limitations: Uses mocked globalThis.fetch, NOT) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 539.00 Tm (  live backend or live Gemini Live WebSocket. Covers: BLOCKING write declarations, "cheeni") Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 527.50 Tm (  synonym lookup, PII stripping, "Suresh" disambiguation, stock/amount/duplicate/date) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 516.00 Tm (  validations, 60s expiry + callId dedup + new-utterance rule, REST payload wiring, and IST time) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 504.50 Tm (  utility.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 493.00 Tm (* [Backend Tests] | Exact Command: npm.cmd --prefix backend test | Result: PASS \(2/2 tests, 0) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 481.50 Tm (  failures, 1404.9 ms\) | Scope & Limitations: Tests POST /api/voice/token with empty) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 470.00 Tm (  GEMINI_API_KEY \(503 x20 -> 429 on 21st\) and static source regex assertions on voiceRoutes.js.) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 458.50 Tm (  Does NOT call live Google AuthToken API or connect to MongoDB.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 447.00 Tm (* [Backend JS Syntax Check] | Exact Command: node --check on all 15 files in backend/src/*/.js |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 435.50 Tm (  Result: PASS \(0 errors\) | Scope & Limitations: Confirms valid syntax on Node v26.14.0.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 424.00 Tm (* [Backend Module Load Check] | Exact Command: node -e "require\(...\)" for all models, services,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 412.50 Tm (  and routes | Result: PASS \(12/12 loaded cleanly\) | Scope & Limitations: Confirms zero missing) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 401.00 Tm (  CommonJS imports.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 389.50 Tm (* [Live DB / Server / Browser Mic E2E] | Exact Command: Port check \(27017, 5000, 5173\) +) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 378.00 Tm (  environment inspection | Result: NOT TESTED / NOT RUNNING | Scope & Limitations: Neither) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 366.50 Tm (  MongoDB \(27017\), Express \(5000\), nor Vite \(5173\) was running during audit inspection. Live) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 355.00 Tm (  Gemini token minting and audio tests were withheld per Rule 10 \(no paid API calls\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 330.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 306.50 Tm (15. Feature-by-Feature Implementation Status & Project Status Matrix) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 280.50 Tm (\(Using exact required statuses: Working and verified, Implemented, not verified, Partially) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 268.00 Tm (implemented, Planned, Missing, Broken.\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 247.50 Tm (* [Dashboard & Metrics] | Status: Implemented, not verified | Evidence: DashboardView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 236.00 Tm (  MetricsGrid.tsx, businessService.js:14-49 | Tested?: Static build only | Remaining Work: Run) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 224.50 Tm (  live verification with MongoDB; wrap reminder toggle errors in try/catch.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 213.00 Tm (* [Inventory Management] | Status: Implemented, not verified | Evidence: InventoryView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 201.50 Tm (  productRoutes.js, businessService.js:114-353 | Tested?: Static build + mocked voice tests |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 190.00 Tm (  Remaining Work: Add UI edit/delete controls; fix falsy 0 handling on minStock/costPrice.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 178.50 Tm (* [Sales & Multi-Line Billing] | Status: Partially implemented | Evidence: SalesView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 167.00 Tm (  transactionRoutes.js:32-81 | Tested?: Static build + mocked voice stock check | Remaining) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 155.50 Tm (  Work: Wrap multi-item sale deductions in MongoDB ACID transaction/atomic $inc; add optional) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 144.00 Tm (  customer/credit link and UI undo if desired.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 132.50 Tm (* [Udhaar / Khata Ledger] | Status: Partially implemented | Evidence: UdhaarView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 121.00 Tm (  customerRoutes.js:76-105, businessService.js:470-572 | Tested?: Static build + mocked voice) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 109.50 Tm (  credit test | Remaining Work: Enforce or warn on creditLimit breach; add credit/payment) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 98.00 Tm (  reversal option.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 86.50 Tm (* [Customer Directory] | Status: Partially implemented | Evidence: CustomersView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 75.00 Tm (  customerRoutes.js | Tested?: Static build + mocked voice search/history | Remaining Work:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 63.50 Tm (  Render notes input in Add form; add edit/delete customer UI; fix falsy 0 creditLimit.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 12 of 16) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 28 0 R >>
+endobj
+30 0 obj
+<< /Length 6648 >>
+stream
+BT /F2 8.5 Tf 1 0 0 1 42.00 795.00 Tm (* [Reminders System] | Status: Partially implemented | Evidence: RemindersView.tsx,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  reminderRoutes.js, voiceTools.ts | Tested?: Static build + IST date unit test | Remaining) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  Work: Add active due-time alert/notification trigger; fix PATCH mass assignment & time-only) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 760.50 Tm (  edits.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 749.00 Tm (* [Daily Reports \("Aaj Ka Hisaab"\)] | Status: Implemented, not verified | Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 737.50 Tm (  ReportsView.tsx, businessService.js:51-112 | Tested?: Static build only | Remaining Work: Add) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 726.00 Tm (  try/catch for clipboard API; add date-range filtering/export beyond today.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 714.50 Tm (* [Gemini Live Voice Backend \(POST /api/voice/token\)] | Status: Partially implemented \(local) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 703.00 Tm (  token tests pass; live Gemini minting not run in audit\) | Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 691.50 Tm (  backend/src/routes/voiceRoutes.js | Tested?: Mocked 503/429 + static assertions pass |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 680.00 Tm (  Remaining Work: Live verification against v1alpha models/gemini-3.8-live; add FRONTEND_ORIGIN) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 668.50 Tm (  production config & persistent rate limiting/auth.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 657.00 Tm (* [Voice Assistant UI & Safety Gate] | Status: Implemented, not verified | Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 645.50 Tm (  VoiceContext.tsx, VoiceAssistantWidget.tsx, voiceTools.ts, confirmationState.ts, pcm-capture-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 634.00 Tm (  worklet.js | Tested?: Unit-tested \(8/8 mocked fetch\); no real mic/WS E2E | Remaining Work:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 622.50 Tm (  Test real mic AudioWorklet streaming, Hindi/Marathi/Hinglish/English accuracy, and) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 611.00 Tm (  confirmation flows in browser.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 599.50 Tm (* [Authentication & Authorization] | Status: Missing | Evidence: server.js \(no auth middleware) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 588.00 Tm (  or user model\) | Tested?: Not applicable | Remaining Work: Add authentication) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 576.50 Tm (  \(JWT/session/store login\) before any non-local deployment.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 565.00 Tm (* [Transaction Undo System] | Status: Broken / Incomplete Removal | Evidence:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 553.50 Tm (  Transaction.js:18-21,32-34, SalesView.tsx:151, RecentActivityWidget.tsx:29 | Tested?: Code) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 542.00 Tm (  inspection only | Remaining Work: Remove dead undone/previousState fields or implement) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 530.50 Tm (  /api/transactions/:id/undo.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 519.00 Tm (* [Netlify / Production Deployment Config] | Status: Missing | Evidence: Workspace root) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 507.50 Tm (  \(netlify.toml and _redirects absent; client.ts hardcodes /api\) | Tested?: Test-Path false |) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 496.00 Tm (  Remaining Work: Add backend hosting URL env support \(VITE_API_BASE_URL\), netlify.toml / SPA) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 484.50 Tm (  fallback, and FRONTEND_ORIGIN.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 460.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 436.00 Tm (16. Hackathon Demonstration Readiness) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 406.00 Tm (Assessment Summary) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 392.50 Tm (For a 24-hour hackathon live demo run on the presenter's laptop \(localhost with MongoDB and a) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 380.00 Tm (funded GEMINI_API_KEY\), the core architecture is strong and visually complete, but live) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 367.50 Tm (audio/DB readiness is unverified in this audit session and depends heavily on external) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 355.00 Tm (connectivity.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 330.50 Tm (Demonstration Risk & Readiness Breakdown) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 317.00 Tm (1. Manual Flows \(Dashboard, Inventory, Sales, Udhaar, Reports\): Ready only if local MongoDB) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 304.50 Tm (   \(127.0.0.1:27017\) is started and npm run seed succeeds beforehand. Right now port 27017) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 292.00 Tm (   is closed, meaning backend will fail on boot \(Failed to connect to MongoDB\) until MongoDB) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 279.50 Tm (   is started.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 267.00 Tm (2. Voice Demo Flows \(gemini-3.8-live\): High external dependency risk:) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 254.50 Tm (   - Requires stable low-latency internet, a valid GEMINI_API_KEY with quota for v1alpha) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 242.00 Tm (models/gemini-3.8-live, and microphone permission in a Chromium/modern desktop browser) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 229.50 Tm (\(AudioWorkletNode + 16kHz capture\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 217.00 Tm (   - Ambient hackathon-hall noise can distort Live ASR or cause unintended voice triggers) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 204.50 Tm (\(VoiceContext.tsx has a solid Mitigation: isNewConfirmationUtterance + clickable Confirm button) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 192.00 Tm (on the amber confirmation card + explicit Stop button\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 179.50 Tm (   - Important Quota Risk: Note that if gemini-3.8-live is deprecated, rate-limited \(429\), or) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 167.00 Tm (Wi-Fi drops, voice fails with an error toast, while all 8 pages remain 100% usable manually as) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 154.50 Tm (a fallback.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 142.00 Tm (3. Demo Blocker / Pitfall to Avoid: Clicking "Reset Demo Data" in /settings triggers an) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 129.50 Tm (   immediate, unconfirmed wipe & re-seed \(POST /api/settings/reset-demo\). Presenters should) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 117.00 Tm (   avoid accidental clicks mid-demo.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 96.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 72.50 Tm (17. Critical Bugs and Missing Features) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 13 of 16) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 30 0 R >>
+endobj
+32 0 obj
+<< /Length 6321 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 787.00 Tm (1. No Authentication / Authorization \(server.js, settingsRoutes.js\): Public access to all) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 774.50 Tm (   store KPIs, customer PII, and destructive demo reset.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 762.00 Tm (2. Unescaped RegExp on Search & Duplicate Checks \(productRoutes.js:20, customerRoutes.js:19,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 749.50 Tm (   transactionRoutes.js:16, businessService.js:125,363\): Passing [ or regex metacharacters) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 737.00 Tm (   triggers HTTP 500 or ReDoS.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 724.50 Tm (3. Mass Assignment & Unvalidated PATCH \(reminderRoutes.js:62-66\): { ...req.body } forwarded) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 712.00 Tm (   directly to findByIdAndUpdate without allowlist or runValidators: true.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 699.50 Tm (4. Falsy 0 Overwrite Bug \(businessService.js:142,144,374\): Explicit 0 for minStock,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 687.00 Tm (   costPrice, or creditLimit is silently overwritten to 5, 0.85 * price, or 5000 due to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 674.50 Tm (   JavaScript || checks.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 662.00 Tm (5. Non-Atomic Multi-Item Sales \(transactionRoutes.js:69-78\): Sequential mutations without) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 649.50 Tm (   MongoDB transaction/rollback risk partial stock corruption on concurrent requests or mid-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 637.00 Tm (   loop failures.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 624.50 Tm (6. creditLimit Never Enforced \(businessService.js:470-518\): Udhaar can grow past a) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 612.00 Tm (   customer's configured limit with no block or warning.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 599.50 Tm (7. Half-Removed Undo Functionality \(Transaction.js, SalesView.tsx,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 587.00 Tm (   RecentActivityWidget.tsx\): UI renders undone styling and DB stores previousState, but no) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 574.50 Tm (   undo API or button exists.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 562.00 Tm (8. Missing Reminder Trigger / Notification Engine \(RemindersView.tsx\): Reminders never alert) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 549.50 Tm (   the user when due time arrives.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 537.00 Tm (9. Mobile Nav & Form Gaps \(MobileNav.tsx, CustomersView.tsx, InventoryView.tsx,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 524.50 Tm (   ReportsView.tsx, TodayRemindersWidget.tsx\): 4 pages missing on mobile bottom nav; notes) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 512.00 Tm (   missing from Customer Add JSX; Edit/Delete UI missing for Products/Customers; missing) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 499.50 Tm (   try/catch in TodayRemindersWidget and clipboard copy.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 479.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 455.00 Tm (18. Recommended Improvements) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 429.00 Tm (\(Advisory recommendations only -- no changes made during this audit.\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 408.50 Tm (1. Security Hardening: Escape user input before building RegExp, add field allowlists +) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 396.00 Tm (   Zod/Joi validation + { runValidators: true } on routes, map Mongoose) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 383.50 Tm (   CastError/ValidationError to HTTP 400, add confirmation before reset-demo, and introduce) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 371.00 Tm (   authentication + helmet before non-local hosting.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 358.50 Tm (2. Database Atomicity & Constraints: Use conditional $inc \(stock: { $gte: qty }\) inside a) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 346.00 Tm (   MongoDB ClientSession for multi-item sales; replace || defaults with nullish checks \(??\);) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 333.50 Tm (   add indexes \(Transaction.createdAt, Transaction.customer, unique normalized) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 321.00 Tm (   product/customer keys\).) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 308.50 Tm (3. Production Deployment Readiness: Parameterize API_BASE \(import.meta.env.VITE_API_BASE_URL) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 296.00 Tm (   || '/api'\), configure FRONTEND_ORIGIN on backend, add SPA rewrite rules \(netlify.toml /) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 283.50 Tm (   _redirects\) if deploying frontend to static/edge hosting, and code-split @google/genai to) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 271.00 Tm (   eliminate the 739.69 kB Vite chunk warning.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 258.50 Tm (4. UI & Functional Polish: Add missing MobileNav access \(drawer/More tab\), expose) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 246.00 Tm (   Edit/Delete modals for Products/Customers, support Customer-linked Credit Sales directly) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 233.50 Tm (   in SalesView, enforce/warn on creditLimit, and implement browser notifications or clean) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 221.00 Tm (   due-status badges for Reminders.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 200.50 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 176.50 Tm (19. Final Technical Assessment) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 150.50 Tm (KaamKiBaat is a cleanly architected early-to-mid stage MVP / hackathon prototype with an) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 138.00 Tm (unusually well-engineered safety layer around its Gemini Live API voice workflow \(ephemeral) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 125.50 Tm (tokens, AudioWorklet 16 kHz capture, 24 kHz interruption-safe playback, Behavior.BLOCKING write) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 113.00 Tm (declarations, IST timezone tooling, and 60-second UI/verbal confirmation gating\). TypeScript) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 100.50 Tm (and Vite production builds pass cleanly, and unit tests thoroughly validate tool logic under) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 88.00 Tm (mocked HTTP calls.) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 67.50 Tm (To transition from a local hackathon demo to a production-ready multi-user SaaS, the highest-) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 14 of 16) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 32 0 R >>
+endobj
+34 0 obj
+<< /Length 7820 >>
+stream
+BT /F1 9.2 Tf 1 0 0 1 42.00 795.00 Tm (priority blockers are: \(1\) adding user/tenant authentication and authorization, \(2\) fixing) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 782.50 Tm (input validation/regex injection/mass assignment and transactional stock atomicity, \(3\) adding) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 770.00 Tm (live E2E test coverage against a real MongoDB + browser + Gemini Live session, and \(4\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 757.50 Tm (configuring environment-agnostic deployment \(VITE_API_BASE_URL, FRONTEND_ORIGIN, SPA fallback\).) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 737.00 Tm (____________________________________________________________________________________________) Tj ET
+BT /F2 11.5 Tf 1 0 0 1 42.00 713.00 Tm (FACT CHECK FOR KAAMKIBAAT HACKATHON ABSTRACT) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 687.00 Tm (Every claim evaluated strictly against verified source files inspected in this session:) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 666.50 Tm (* [1] | Statement: KaamKiBaat is a voice-first business management assistant. | Verdict:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 655.00 Tm (  PARTIALLY VERIFIED | Evidence & Exact File References: Voice is deeply integrated globally) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 643.50 Tm (  \(Layout.tsx:18, VoiceAssistantWidget.tsx, VoiceContext.tsx, voiceRoutes.js\), however the mic) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 632.00 Tm (  explicitly starts OFF \(status = 'idle'\) and every feature also functions as a manual dashboard) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 620.50 Tm (  app \(8 CRUD views\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 609.00 Tm (* [2] | Statement: It supports inventory management. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 597.50 Tm (  References: Product catalog, search/filters, create product, +5/-1/Damaged/Mark Ordered, low-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 586.00 Tm (  stock threshold \(InventoryView.tsx, productRoutes.js, businessService.js:114-353,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 574.50 Tm (  voiceTools.ts\). \(Note: UI lacks edit/delete buttons even though backend has PATCH/DELETE.\)) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 563.00 Tm (* [3] | Statement: It supports sales recording. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 551.50 Tm (  References: Multi-line manual billing and voice record_sale deduct product stock, compute) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 540.00 Tm (  total/profit, and log Transaction \(SalesView.tsx, transactionRoutes.js:32-81,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 528.50 Tm (  voiceTools.ts:1127-1217\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 517.00 Tm (* [4] | Statement: It supports customer management. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 505.50 Tm (  References: Directory, search, create customer, credit limits, and per-customer transaction) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 494.00 Tm (  history modal \(CustomersView.tsx, customerRoutes.js, businessService.js:355-468,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 482.50 Tm (  voiceTools.ts:1219-1257\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 471.00 Tm (* [5] | Statement: It supports Udhaar / credit tracking. | Verdict: VERIFIED | Evidence & Exact) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 459.50 Tm (  File References: Separate udhaar khata ledger tracking creditBalance, advanceBalance, and) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 448.00 Tm (  creditLimit \(UdhaarView.tsx, Customer.js, businessService.js:470-518,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 436.50 Tm (  voiceTools.ts:1259-1300\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 425.00 Tm (* [6] | Statement: It supports payment recording. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 413.50 Tm (  References: Customer payments reduce creditBalance and carry excess over into advanceBalance) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 402.00 Tm (  \(UdhaarView.tsx, customerRoutes.js:91-104, businessService.js:520-572,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 390.50 Tm (  voiceTools.ts:1302-1332\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 379.00 Tm (* [7] | Statement: It integrates Google Gemini API. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 367.50 Tm (  References: Uses @google/genai 3.6.1 with Gemini Live API \(models/gemini-3.8-live, v1alpha) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 356.00 Tm (  ephemeral auth tokens in voiceRoutes.js:6,426-467, and ai.live.connect in) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 344.50 Tm (  VoiceContext.tsx:538-556\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 333.00 Tm (* [8] | Statement: It uses natural-language processing. | Verdict: PARTIALLY VERIFIED | Evidence) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 321.50 Tm (  & Exact File References: Relies primarily on multimodal Gemini Live LLM comprehension +) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 310.00 Tm (  structured function calling \(voiceRoutes.js:23-394\) alongside lightweight client-side) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 298.50 Tm (  Levenshtein/synonym fuzzy matching \(voiceTools.ts:437-582\) and regex confirmation) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 287.00 Tm (  classification \(voiceTools.ts:655-680\), rather than custom trained NLP models.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 275.50 Tm (* [9] | Statement: It supports voice input. | Verdict: VERIFIED \(Code-level; live mic unverified) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 264.00 Tm (  in audit\) | Evidence & Exact File References: Browser getUserMedia + AudioWorklet \(pcm-) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 252.50 Tm (  capture-worklet.js, VoiceContext.tsx:647-695\) streams 16 kHz PCM audio into Gemini Live.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 241.00 Tm (* [10] | Statement: It supports spoken AI responses. | Verdict: VERIFIED \(Code-level; live audio) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 229.50 Tm (  unverified in audit\) | Evidence & Exact File References: Gemini Live responseModalities:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 218.00 Tm (  ['AUDIO'] outputs 24 kHz PCM queued through PcmPlaybackQueue \(audioUtils.ts:32-107,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 206.50 Tm (  VoiceContext.tsx:511-514\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 195.00 Tm (* [11] | Statement: It supports Hindi, Marathi, Hinglish and English. | Verdict: PARTIALLY) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 183.50 Tm (  VERIFIED | Evidence & Exact File References: System instruction \(voiceRoutes.js:10\),) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 172.00 Tm (  Devanagari font \(index.html:10\), Hindi/Marathi product synonyms \(voiceTools.ts:437-456\), and) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 160.50 Tm (  multilingual confirmation regex \(voiceTools.ts:663-674, unit-tested\) are implemented, but live) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 149.00 Tm (  multilingual ASR/TTS across all 4 languages was not tested in this audit.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 137.50 Tm (* [12] | Statement: It uses React. | Verdict: VERIFIED | Evidence & Exact File References: react) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 126.00 Tm (  & react-dom 18.3.1 with TypeScript \(frontend/package.json, frontend/src/App.tsx\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 114.50 Tm (* [13] | Statement: It uses Node.js and Express. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 103.00 Tm (  References: Node.js CommonJS + Express 4.22.3 \(backend/package.json, backend/src/server.js\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 91.50 Tm (* [14] | Statement: It uses MongoDB. | Verdict: VERIFIED | Evidence & Exact File References:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 80.00 Tm (  mongoose 8.24.11 models \(Product, Customer, Transaction, Reminder\) and connectDB\(\)) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 68.50 Tm (  \(backend/src/config/db.js\). \(MongoDB daemon was offline during audit.\)) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 15 of 16) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 34 0 R >>
+endobj
+36 0 obj
+<< /Length 4185 >>
+stream
+BT /F2 8.5 Tf 1 0 0 1 42.00 795.00 Tm (* [15] | Statement: It has backend validation. | Verdict: PARTIALLY VERIFIED | Evidence & Exact) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 783.50 Tm (  File References: Basic if guards, aggregated stock pre-checks \(transactionRoutes.js:39-65\),) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 772.00 Tm (  missing-key/rate-limit checks \(voiceRoutes.js:420,401\), and Mongoose min/enum schemas exist,) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 760.50 Tm (  but PATCH /api/reminders/:id allows unvalidated mass assignment \(reminderRoutes.js:62\), regex) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 749.00 Tm (  search lacks escaping, creditLimit is unchecked, and Mongoose validation errors return HTTP) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 737.50 Tm (  500.) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 726.00 Tm (* [16] | Statement: It has error handling. | Verdict: VERIFIED | Evidence & Exact File) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 714.50 Tm (  References: Express 4-argument error middleware \(server.js:35-41\), token endpoint HTTP status) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 703.00 Tm (  mapping \(voiceRoutes.js:468-479\), ApiError \(client.ts:12-19\), and UI error toasts -- with) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 691.50 Tm (  minor gaps \(TodayRemindersWidget.tsx & clipboard copy lack try/catch\).) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 42.00 680.00 Tm (* [17] | Statement: It has a working end-to-end AI-to-business-operation workflow. | Verdict:) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 668.50 Tm (  PARTIALLY VERIFIED | Evidence & Exact File References: Complete code pipeline exists \(Gemini) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 657.00 Tm (  Live tool calls -> prepareWriteAction -> 60s Confirmation Card -> confirmed REST API write ->) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 645.50 Tm (  DB service -> UI refresh -> session feedback\) and passes mocked-fetch unit tests) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 634.00 Tm (  \(voiceToolsAndConfirmation.test.ts\), but end-to-end execution with live Gemini Live audio +) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 42.00 622.50 Tm (  live MongoDB was not verified during this audit.) Tj ET
+BT /F2 10 Tf 1 0 0 1 42.00 594.00 Tm (Corrected Technical Abstract \(161 Words\)) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 572.50 Tm (KaamKiBaat is a full-stack business management web prototype built for Indian kirana stores and) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 560.00 Tm (small retailers, combining a manual dashboard with a confirmation-gated Gemini Live API voice) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 547.50 Tm (assistant. Built with React 18, TypeScript, Tailwind CSS, Node.js, Express, and MongoDB) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 535.00 Tm (\(Mongoose\), the application manages real-time inventory, multi-line product sales, customer) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 522.50 Tm (profiles, udhaar credit and payment ledgers \(with automatic advance-balance tracking\), low-) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 510.00 Tm (stock alerts, store reminders in Indian Standard Time \(IST\), and WhatsApp-shareable daily) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 497.50 Tm (summaries \("Aaj Ka Hisaab"\). On activation, the voice module mints single-use backend ephemeral) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 485.00 Tm (tokens \(POST /api/voice/token\) and streams bidirectional 16 kHz/24 kHz PCM audio via) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 472.50 Tm (AudioWorklet directly to Google's models/gemini-3.8-live model using @google/genai, supporting) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 460.00 Tm (18 function declarations across Hindi, Hinglish, Marathi, and English prompts. To prevent) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 447.50 Tm (accidental mutations, all nine write operations are marked Behavior.BLOCKING, pre-validated) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 435.00 Tm (against live store data, and gated by an interactive 60-second UI and spoken confirmation) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 422.50 Tm (workflow. TypeScript checks, Vite builds, and mocked unit tests pass; live database,) Tj ET
+BT /F1 9.2 Tf 1 0 0 1 42.00 410.00 Tm (authentication, and multi-user hardening remain for production readiness.) Tj ET
+BT /F1 8 Tf 1 0 0 1 42.00 26.00 Tm (KaamKiBaat Technical Audit  |  Page 16 of 16) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources 4 0 R /Contents 36 0 R >>
+endobj
+38 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 39
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000372 00000 n 
+0000000536 00000 n 
+0000007280 00000 n 
+0000007390 00000 n 
+0000014184 00000 n 
+0000014294 00000 n 
+0000022302 00000 n 
+0000022414 00000 n 
+0000029112 00000 n 
+0000029224 00000 n 
+0000037356 00000 n 
+0000037468 00000 n 
+0000043842 00000 n 
+0000043954 00000 n 
+0000050644 00000 n 
+0000050756 00000 n 
+0000057751 00000 n 
+0000057863 00000 n 
+0000065465 00000 n 
+0000065577 00000 n 
+0000070947 00000 n 
+0000071059 00000 n 
+0000076201 00000 n 
+0000076313 00000 n 
+0000083605 00000 n 
+0000083717 00000 n 
+0000090418 00000 n 
+0000090530 00000 n 
+0000096904 00000 n 
+0000097016 00000 n 
+0000104889 00000 n 
+0000105001 00000 n 
+0000109239 00000 n 
+0000109351 00000 n 
+trailer
+<< /Size 39 /Root 38 0 R >>
+startxref
+109401
+%%EOF
